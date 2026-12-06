@@ -39,7 +39,8 @@
     "description": "An official academic conference convening researchers, faculty, and students to exchange research and advance collaboration across chemistry and allied sciences.",
     "eventStatus": "https://schema.org/EventScheduled",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "startDate": "2027",
+    "startDate": "2027-01-02",
+    "endDate": "2027-01-03",
     "location": {
       "@type": "Place",
       "name": "Department of Chemistry, University of Rajasthan",
@@ -219,6 +220,38 @@
     .main-nav a:focus-visible {
       color: var(--ink);
       text-decoration: underline;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-logo-right {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* Official Conference Banner */
+    .conference-banner {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px max(5vw, 24px);
+    }
+
+    .conference-banner-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .conference-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border-light);
     }
 
     /* Hero / Title Banner */
@@ -612,8 +645,19 @@
         flex-wrap: wrap;
       }
 
+      .header-right {
+        gap: 10px;
+      }
+
+      .site-header.nav-open .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
       .main-nav {
         display: none;
+        order: 3;
         width: 100%;
         flex-direction: column;
         align-items: flex-start;
@@ -649,22 +693,33 @@
         </span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        ☰
-      </button>
+      <div class="header-right">
+        <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#themes">Themes</a>
+          <a href="#dates">Important Dates</a>
+          <a href="#participation">Participation</a>
+          <a href="#faq">FAQ</a>
+          <a href="#organizer">Organizer</a>
+        </nav>
 
-      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#themes">Themes</a>
-        <a href="#dates">Important Dates</a>
-        <a href="#participation">Participation</a>
-        <a href="#faq">FAQ</a>
-        <a href="#organizer">Organizer</a>
-      </nav>
+        <img class="header-logo-right" src="fcasi-cube-ai-logo.jpg" alt="FCASI CUBE AI Logo" width="44" height="44">
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- Official Conference Banner -->
+    <section class="conference-banner" aria-label="FCASI-CUBE AI 2027 Official Banner">
+      <div class="conference-banner-inner">
+        <img class="conference-banner-img" src="fcasi-banner.jpg" alt="FCASI SERIES — FCASI-CUBE AI 2027: International Conference on Chemistry Unified with Biosciences and Emerging AI, 2–3 January 2027">
+      </div>
+    </section>
+
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-inner">
@@ -710,8 +765,8 @@
               <span class="fact-val">University of Rajasthan, Jaipur</span>
             </li>
             <li>
-              <span class="fact-label">Status</span>
-              <span class="fact-val">Dates &amp; Circular Forthcoming (2027)</span>
+              <span class="fact-label">Conference Dates</span>
+              <span class="fact-val">2–3 January 2027</span>
             </li>
             <li>
               <span class="fact-label">Support Email</span>
@@ -839,7 +894,7 @@
               <tr>
                 <td><strong>Conference Dates</strong></td>
                 <td>Department of Chemistry, University of Rajasthan, Jaipur</td>
-                <td class="status-text">2027 (To Be Announced)</td>
+                <td class="status-text">2–3 January 2027</td>
               </tr>
             </tbody>
           </table>
