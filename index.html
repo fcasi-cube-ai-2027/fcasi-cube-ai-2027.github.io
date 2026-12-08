@@ -685,6 +685,251 @@
       margin-top: 22px;
     }
 
+    /* Frosted Folder Lookbook - Previous Events */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 34px;
+      padding-top: 24px;
+    }
+
+    .folder-item {
+      position: relative;
+      perspective: 1100px;
+      cursor: pointer;
+      user-select: none;
+      padding-top: 18px;
+    }
+
+    .folder-wrap {
+      position: relative;
+      height: 240px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folder-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #24374e 0%, #162333 100%);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(16, 27, 41, 0.14);
+    }
+
+    .folder-tab {
+      position: absolute;
+      top: -16px;
+      left: 0;
+      width: 44%;
+      height: 24px;
+      background: #24374e;
+      border-radius: 10px 12px 0 0;
+    }
+
+    .folder-cards {
+      position: absolute;
+      inset: 14px 16px 26px;
+      pointer-events: none;
+    }
+
+    .folder-card {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(16, 27, 41, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transform-origin: bottom center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .folder-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .folder-card-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e9eef4 100%);
+      color: var(--muted);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .folder-card:nth-child(1) {
+      transform: translateY(6px) scale(0.92);
+      z-index: 1;
+    }
+
+    .folder-card:nth-child(2) {
+      transform: translateY(2px) scale(0.96);
+      z-index: 2;
+    }
+
+    .folder-card:nth-child(3) {
+      transform: translateY(-2px) scale(1);
+      z-index: 3;
+    }
+
+    .folder-front {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 168px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(27, 42, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transform-origin: bottom center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+      z-index: 5;
+    }
+
+    .folder-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+
+    .folder-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Hover peek animation */
+    .folder-item:hover .folder-front {
+      transform: rotateX(-16deg) translateY(2px);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .folder-item:hover .folder-card:nth-child(1) {
+      transform: translate(-10px, -18px) rotate(-4deg) scale(0.94);
+    }
+
+    .folder-item:hover .folder-card:nth-child(2) {
+      transform: translate(0, -24px) scale(0.97);
+    }
+
+    .folder-item:hover .folder-card:nth-child(3) {
+      transform: translate(10px, -18px) rotate(4deg) scale(1);
+    }
+
+    /* Open fan-out animation */
+    .folder-item.is-open .folder-front {
+      transform: rotateX(-30deg) translateY(6px);
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .folder-item.is-open .folder-cards {
+      pointer-events: auto;
+    }
+
+    .folder-item.is-open .folder-card:nth-child(1) {
+      transform: translate(-34px, -78px) rotate(-11deg) scale(0.96);
+    }
+
+    .folder-item.is-open .folder-card:nth-child(2) {
+      transform: translate(0, -92px) scale(1);
+    }
+
+    .folder-item.is-open .folder-card:nth-child(3) {
+      transform: translate(34px, -78px) rotate(11deg) scale(0.96);
+    }
+
+    .folder-item.is-open .folder-card:hover {
+      z-index: 6;
+      box-shadow: 0 14px 28px rgba(16, 27, 41, 0.24);
+    }
+
+    /* Photo Modal */
+    .lookbook-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(16, 27, 41, 0.72);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lookbook-modal.is-visible {
+      display: flex;
+    }
+
+    .lookbook-modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 680px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .lookbook-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lookbook-modal-close {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .folder-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .folder-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+
     /* FAQ */
     .faq-list {
       margin-top: 18px;
@@ -844,6 +1089,7 @@
           <a href="#committee">Organizing Committees</a>
           <a href="#advisory-committee">Advisory Committee</a>
           <a href="#venue">Venue</a>
+          <a href="#previous-events">Previous Events</a>
           <a href="#support">Support</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -1149,8 +1395,117 @@
       </div>
     </section>
 
+    <!-- Previous Events (Frosted Folder Lookbook) -->
+    <section class="section" id="previous-events">
+      <div class="wrap">
+        <span class="eyebrow">Archives &amp; Gallery</span>
+        <h2 class="section-title">Previous Events</h2>
+        <p class="lead">
+          Highlights and photographs from previous editions of the FCASI conference series. Hover or click any folder to preview.
+        </p>
+
+        <div class="folder-grid">
+          <div class="folder-item" tabindex="0" role="button" aria-expanded="false" aria-label="Open Previous Conferences folder">
+            <div class="folder-wrap">
+              <div class="folder-back">
+                <div class="folder-tab"></div>
+              </div>
+              <div class="folder-cards">
+                <div class="folder-card" data-caption="Previous Conferences - Photo 1">
+                  <div class="folder-card-placeholder">
+                    <span>Inaugural Session</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+                <div class="folder-card" data-caption="Previous Conferences - Photo 2">
+                  <div class="folder-card-placeholder">
+                    <span>Conference Highlights</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+                <div class="folder-card" data-caption="Previous Conferences - Photo 3">
+                  <div class="folder-card-placeholder">
+                    <span>FCASI Series Archive</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-front">
+                <h3 class="folder-title">Previous Conferences</h3>
+                <p class="folder-meta"><span>FCASI Series Archives</span><span>Click to open</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-item" tabindex="0" role="button" aria-expanded="false" aria-label="Open Keynote &amp; Plenary Sessions folder">
+            <div class="folder-wrap">
+              <div class="folder-back">
+                <div class="folder-tab"></div>
+              </div>
+              <div class="folder-cards">
+                <div class="folder-card" data-caption="Keynote Sessions - Photo 1">
+                  <div class="folder-card-placeholder">
+                    <span>Plenary Address</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+                <div class="folder-card" data-caption="Keynote Sessions - Photo 2">
+                  <div class="folder-card-placeholder">
+                    <span>Invited Lectures</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+                <div class="folder-card" data-caption="Keynote Sessions - Photo 3">
+                  <div class="folder-card-placeholder">
+                    <span>Panel Discussion</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-front">
+                <h3 class="folder-title">Keynote &amp; Plenary Sessions</h3>
+                <p class="folder-meta"><span>Scientific Lectures</span><span>Click to open</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-item" tabindex="0" role="button" aria-expanded="false" aria-label="Open Poster &amp; Research Exchange folder">
+            <div class="folder-wrap">
+              <div class="folder-back">
+                <div class="folder-tab"></div>
+              </div>
+              <div class="folder-cards">
+                <div class="folder-card" data-caption="Poster Sessions - Photo 1">
+                  <div class="folder-card-placeholder">
+                    <span>Poster Presentations</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+                <div class="folder-card" data-caption="Poster Sessions - Photo 2">
+                  <div class="folder-card-placeholder">
+                    <span>Research Scholars</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+                <div class="folder-card" data-caption="Poster Sessions - Photo 3">
+                  <div class="folder-card-placeholder">
+                    <span>Awards &amp; Valedictory</span>
+                    <small>Photos Coming Soon</small>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-front">
+                <h3 class="folder-title">Poster &amp; Research Exchange</h3>
+                <p class="folder-meta"><span>Scholarly Interactions</span><span>Click to open</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Support & Contact -->
-    <section class="section" id="support">
+    <section class="section section-alt" id="support">
       <div class="wrap">
         <span class="eyebrow">Inquiries</span>
         <h2 class="section-title">Support</h2>
@@ -1182,7 +1537,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="wrap">
         <span class="eyebrow">Information</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
@@ -1225,6 +1580,7 @@
           <a href="#committee">Organizing Committees</a>
           <a href="#advisory-committee">Advisory Committee</a>
           <a href="#venue">Venue</a>
+          <a href="#previous-events">Previous Events</a>
           <a href="#support">Support</a>
         </nav>
       </div>
@@ -1234,6 +1590,16 @@
       </a>
     </div>
   </footer>
+
+  <div class="lookbook-modal" id="lookbook-modal" role="dialog" aria-modal="true" aria-labelledby="lookbook-modal-title">
+    <div class="lookbook-modal-box">
+      <div class="lookbook-modal-head">
+        <strong id="lookbook-modal-title" style="font-family: Georgia, serif; color: var(--accent);">Event Photo</strong>
+        <button type="button" class="lookbook-modal-close" id="lookbook-modal-close">Close</button>
+      </div>
+      <div id="lookbook-modal-body" style="text-align: center;"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1262,6 +1628,63 @@
           toggle.setAttribute('aria-expanded', 'false');
         }
       });
+
+      /* Frosted Folder Lookbook interactions */
+      var folders = document.querySelectorAll('.folder-item');
+      var modal = document.getElementById('lookbook-modal');
+      var modalTitle = document.getElementById('lookbook-modal-title');
+      var modalBody = document.getElementById('lookbook-modal-body');
+      var modalClose = document.getElementById('lookbook-modal-close');
+
+      folders.forEach(function (folder) {
+        var wrap = folder.querySelector('.folder-wrap');
+
+        folder.addEventListener('mousemove', function (e) {
+          if (!wrap) return;
+          var rect = folder.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          wrap.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+        });
+
+        folder.addEventListener('mouseleave', function () {
+          if (wrap) wrap.style.transform = '';
+        });
+
+        folder.addEventListener('click', function (e) {
+          var card = e.target.closest('.folder-card');
+          if (card && folder.classList.contains('is-open') && modal && modalBody && modalTitle) {
+            e.stopPropagation();
+            modalTitle.textContent = card.getAttribute('data-caption') || 'Previous Event Photo';
+            var img = card.querySelector('img');
+            modalBody.innerHTML = img
+              ? '<img src="' + img.src + '" alt="' + img.alt + '" style="max-width:100%; max-height:70vh; border-radius:6px;">'
+              : '<div style="padding: 40px 20px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; color: var(--muted);">Photos for this session will be added soon.</div>';
+            modal.classList.add('is-visible');
+            return;
+          }
+
+          var isOpen = folder.classList.toggle('is-open');
+          folder.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        folder.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            var isOpen = folder.classList.toggle('is-open');
+            folder.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          }
+        });
+      });
+
+      if (modal && modalClose) {
+        modalClose.addEventListener('click', function () {
+          modal.classList.remove('is-visible');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.remove('is-visible');
+        });
+      }
     })();
   </script>
 </body>
