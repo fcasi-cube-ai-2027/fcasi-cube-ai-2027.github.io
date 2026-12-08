@@ -29,7 +29,7 @@ Live website: [fcasi-cube-ai-2027.github.io](https://fcasi-cube-ai-2027.github.i
 | --- | --- |
 | [Sarthak Yadav](https://github.com/sarthak2633u) | Management and development of UI/UX for digital assets (website) |
 | [Prince](https://www.linkedin.com/in/prince-raj-singh-rathore-b47727414/) ([GitHub](https://github.com/Prince1904247)) | Web development |
-| [Maitri](https://www.linkedin.com/in/maitri-srivastava-53896a439/) ([GitHub](https://github.com/maitrz)) | Content curation, Information management and Validation |
+| [Maitri](https://www.linkedin.com/in/maitri-srivastava-53896a439/) ([GitHub](https://github.com/maitrz)) & Aaditya Kumawat | Content curation, Information management and Validation |
 
 For conference support and inquiries:
 - **Dr. Ramhari Meena** — `+91 94622 30068` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
