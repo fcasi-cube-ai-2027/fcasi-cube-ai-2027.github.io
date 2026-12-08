@@ -23,7 +23,9 @@ Live website: [fcasi-cube-ai-2027.github.io](https://fcasi-cube-ai-2027.github.i
 
 ## Credits
 
-<img src="fcasi-cube-ai-logo.jpg" alt="FCASI CUBE AI Logo" width="160">
+Made with ❤️ by CCT Students.
+
+<img src="cct-students-logo.svg" alt="CCT Students Logo" width="160">
 
 | Contributor | Contribution |
 | --- | --- |
