@@ -18,5 +18,5 @@
     <circle cx="88" cy="50" r="6"/>
   </g>
   <text x="120" y="160" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#1b2a3d" letter-spacing="3">CCT</text>
-  <text x="120" y="192" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="600" fill="#4a5568" letter-spacing="2.5">STUDENTS</text>
+  <text x="120" y="192" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="600" fill="#4a5568" letter-spacing="1.5">ALUMNI &amp; STUDENTS</text>
 </svg>
