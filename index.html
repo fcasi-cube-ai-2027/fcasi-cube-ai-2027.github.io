@@ -686,190 +686,255 @@
     }
 
     /* Frosted Folder Lookbook - Previous Events */
-    .folder-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-top: 34px;
-      padding-top: 24px;
-    }
-
-    .folder-item {
-      position: relative;
-      perspective: 1100px;
-      cursor: pointer;
-      user-select: none;
-      padding-top: 18px;
-    }
-
-    .folder-wrap {
-      position: relative;
-      height: 240px;
-      transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .folder-back {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg, #24374e 0%, #162333 100%);
+    .lookbook-stage {
+      margin-top: 24px;
+      background: radial-gradient(circle at 50% 35%, #162433 0%, #0b1118 100%);
+      border: 1px solid #1e2d3d;
       border-radius: 14px;
-      box-shadow: 0 14px 30px rgba(16, 27, 41, 0.14);
-    }
-
-    .folder-tab {
-      position: absolute;
-      top: -16px;
-      left: 0;
-      width: 44%;
-      height: 24px;
-      background: #24374e;
-      border-radius: 10px 12px 0 0;
-    }
-
-    .folder-cards {
-      position: absolute;
-      inset: 14px 16px 26px;
-      pointer-events: none;
-    }
-
-    .folder-card {
-      position: absolute;
-      inset: 0;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(16, 27, 41, 0.14);
+      padding: 46px 24px 36px;
       overflow: hidden;
+    }
+
+    .lookbook-binder {
+      position: relative;
+      max-width: 720px;
+      height: 330px;
+      margin: 0 auto;
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .lookbook-pages {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      bottom: 10px;
+      left: 50%;
+      background: repeating-linear-gradient(
+        to bottom,
+        #f8fafc 0px,
+        #f8fafc 27px,
+        #e2e8f0 28px
+      );
+      border-radius: 4px 12px 12px 4px;
+      box-shadow:
+        6px 0 0 #e2e8f0,
+        12px 0 0 #cbd5e1,
+        0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.4s ease;
+    }
+
+    .lookbook-cover {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(44, 118, 134, 0.82) 0%, rgba(22, 66, 82, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(165, 228, 240, 0.35);
+      border-left: 14px solid rgba(16, 48, 60, 0.92);
+      border-radius: 8px 16px 16px 8px;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      padding: 32px 36px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--subtle);
-      font-size: 0.82rem;
-      font-weight: 600;
-      transform-origin: bottom center;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      justify-content: space-between;
+      color: #f1f5f9;
+      transform-origin: left center;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
     }
 
-    .folder-card img {
+    .lookbook-binder.is-open .lookbook-cover {
+      right: 50%;
+      left: 0;
+      border-radius: 14px 4px 4px 14px;
+      background: linear-gradient(135deg, rgba(44, 118, 134, 0.68) 0%, rgba(22, 66, 82, 0.76) 100%);
+      box-shadow:
+        -4px 18px 36px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      z-index: 2;
+    }
+
+    .lookbook-cover-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(226, 244, 248, 0.8);
+      font-weight: 600;
+    }
+
+    .lookbook-cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin: 8px 0 6px;
+      color: #ffffff;
+    }
+
+    .lookbook-cover-sub {
+      font-size: 0.9rem;
+      color: rgba(226, 244, 248, 0.85);
+      margin: 0;
+    }
+
+    .lookbook-binder.is-open .lookbook-cover-text {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .lookbook-polaroids {
+      position: absolute;
+      inset: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .polaroid-card {
+      width: 158px;
+      background: #ffffff;
+      padding: 8px 8px 10px;
+      border-radius: 3px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateY(24px) scale(0.84);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        box-shadow 0.25s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .lookbook-binder.is-open .lookbook-polaroids {
+      pointer-events: auto;
+    }
+
+    .lookbook-binder.is-open .polaroid-card {
+      opacity: 1;
+    }
+
+    .lookbook-binder.is-open .polaroid-card:nth-child(1) {
+      transform: translateX(-6px) rotate(-2.5deg);
+      transition-delay: 0.06s;
+    }
+
+    .lookbook-binder.is-open .polaroid-card:nth-child(2) {
+      transform: translateY(-4px) rotate(1deg);
+      transition-delay: 0.12s;
+    }
+
+    .lookbook-binder.is-open .polaroid-card:nth-child(3) {
+      transform: translateY(2px) rotate(-1deg);
+      transition-delay: 0.18s;
+    }
+
+    .lookbook-binder.is-open .polaroid-card:nth-child(4) {
+      transform: translateX(6px) rotate(2.5deg);
+      transition-delay: 0.24s;
+    }
+
+    .lookbook-binder.is-open .polaroid-card:hover {
+      transform: translateY(-10px) scale(1.05) rotate(0deg);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.55);
+      z-index: 10;
+    }
+
+    .polaroid-media {
+      width: 100%;
+      height: 175px;
+      background: linear-gradient(145deg, #1b3440 0%, #0e1e26 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(226, 244, 248, 0.78);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .polaroid-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .folder-card-placeholder {
-      width: 100%;
-      height: 100%;
+    .polaroid-meta {
+      padding-top: 8px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 6px;
-      background: linear-gradient(135deg, #f8fafc 0%, #e9eef4 100%);
-      color: var(--muted);
-      padding: 12px;
+    }
+
+    .polaroid-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .polaroid-sub {
+      font-size: 0.7rem;
+      color: #6b7280;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .polaroid-num {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #6b7280;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .lookbook-controls {
+      margin-top: 26px;
       text-align: center;
     }
 
-    .folder-card:nth-child(1) {
-      transform: translateY(6px) scale(0.92);
-      z-index: 1;
-    }
-
-    .folder-card:nth-child(2) {
-      transform: translateY(2px) scale(0.96);
-      z-index: 2;
-    }
-
-    .folder-card:nth-child(3) {
-      transform: translateY(-2px) scale(1);
-      z-index: 3;
-    }
-
-    .folder-front {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 168px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-top: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(27, 42, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      transform-origin: bottom center;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
-      z-index: 5;
-    }
-
-    .folder-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.06rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 0 0 4px;
-    }
-
-    .folder-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0;
-      display: flex;
-      justify-content: space-between;
+    .lookbook-toggle-btn {
+      display: inline-flex;
       align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    /* Hover peek animation */
-    .folder-item:hover .folder-front {
-      transform: rotateX(-16deg) translateY(2px);
-      background: rgba(255, 255, 255, 0.62);
+    .lookbook-toggle-btn:hover {
+      border-color: rgba(165, 228, 240, 0.65);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    .folder-item:hover .folder-card:nth-child(1) {
-      transform: translate(-10px, -18px) rotate(-4deg) scale(0.94);
-    }
-
-    .folder-item:hover .folder-card:nth-child(2) {
-      transform: translate(0, -24px) scale(0.97);
-    }
-
-    .folder-item:hover .folder-card:nth-child(3) {
-      transform: translate(10px, -18px) rotate(4deg) scale(1);
-    }
-
-    /* Open fan-out animation */
-    .folder-item.is-open .folder-front {
-      transform: rotateX(-30deg) translateY(6px);
-      background: rgba(255, 255, 255, 0.56);
-    }
-
-    .folder-item.is-open .folder-cards {
-      pointer-events: auto;
-    }
-
-    .folder-item.is-open .folder-card:nth-child(1) {
-      transform: translate(-34px, -78px) rotate(-11deg) scale(0.96);
-    }
-
-    .folder-item.is-open .folder-card:nth-child(2) {
-      transform: translate(0, -92px) scale(1);
-    }
-
-    .folder-item.is-open .folder-card:nth-child(3) {
-      transform: translate(34px, -78px) rotate(11deg) scale(0.96);
-    }
-
-    .folder-item.is-open .folder-card:hover {
-      z-index: 6;
-      box-shadow: 0 14px 28px rgba(16, 27, 41, 0.24);
+    .lookbook-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #67e8f9;
+      box-shadow: 0 0 8px #67e8f9;
     }
 
     /* Photo Modal */
@@ -916,17 +981,29 @@
       color: var(--ink);
     }
 
-    @media (max-width: 900px) {
-      .folder-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 40px 24px;
+    @media (max-width: 740px) {
+      .lookbook-binder {
+        height: auto;
+        min-height: 280px;
       }
-    }
 
-    @media (max-width: 640px) {
-      .folder-grid {
-        grid-template-columns: 1fr;
-        gap: 44px;
+      .lookbook-binder.is-open {
+        height: auto;
+      }
+
+      .lookbook-polaroids {
+        position: relative;
+        inset: auto;
+        flex-wrap: wrap;
+        padding: 16px 8px;
+      }
+
+      .polaroid-card {
+        width: calc(50% - 10px);
+      }
+
+      .polaroid-media {
+        height: 140px;
       }
     }
 
@@ -1401,104 +1478,75 @@
         <span class="eyebrow">Archives &amp; Gallery</span>
         <h2 class="section-title">Previous Events</h2>
         <p class="lead">
-          Highlights and photographs from previous editions of the FCASI conference series. Hover or click any folder to preview.
+          Highlights and photographs from previous editions of the FCASI conference series. Click the file to open or close the lookbook.
         </p>
 
-        <div class="folder-grid">
-          <div class="folder-item" tabindex="0" role="button" aria-expanded="false" aria-label="Open Previous Conferences folder">
-            <div class="folder-wrap">
-              <div class="folder-back">
-                <div class="folder-tab"></div>
+        <div class="lookbook-stage">
+          <div class="lookbook-binder is-open" id="lookbook-binder" tabindex="0" role="region" aria-label="Previous Events Lookbook">
+            <div class="lookbook-pages" aria-hidden="true"></div>
+            <div class="lookbook-cover">
+              <div class="lookbook-cover-text">
+                <span class="lookbook-cover-label">FCASI Series Archive</span>
+                <h3 class="lookbook-cover-title">Previous Events</h3>
+                <p class="lookbook-cover-sub">Department of Chemistry · University of Rajasthan</p>
               </div>
-              <div class="folder-cards">
-                <div class="folder-card" data-caption="Previous Conferences - Photo 1">
-                  <div class="folder-card-placeholder">
-                    <span>Inaugural Session</span>
-                    <small>Photos Coming Soon</small>
+              <div class="lookbook-cover-text" style="font-size: 0.78rem; color: rgba(226, 244, 248, 0.75);">
+                Click to open lookbook &rarr;
+              </div>
+            </div>
+
+            <div class="lookbook-polaroids">
+              <div class="polaroid-card" data-caption="Inaugural Session">
+                <div class="polaroid-media">Photos Coming Soon</div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">Inaugural</span>
+                    <span class="polaroid-sub">Opening Ceremony</span>
                   </div>
-                </div>
-                <div class="folder-card" data-caption="Previous Conferences - Photo 2">
-                  <div class="folder-card-placeholder">
-                    <span>Conference Highlights</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-                <div class="folder-card" data-caption="Previous Conferences - Photo 3">
-                  <div class="folder-card-placeholder">
-                    <span>FCASI Series Archive</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
+                  <span class="polaroid-num">EVENT 01</span>
                 </div>
               </div>
-              <div class="folder-front">
-                <h3 class="folder-title">Previous Conferences</h3>
-                <p class="folder-meta"><span>FCASI Series Archives</span><span>Click to open</span></p>
+
+              <div class="polaroid-card" data-caption="Keynote &amp; Plenary Lectures">
+                <div class="polaroid-media">Photos Coming Soon</div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">Keynote</span>
+                    <span class="polaroid-sub">Plenary Sessions</span>
+                  </div>
+                  <span class="polaroid-num">EVENT 02</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="Poster Presentations">
+                <div class="polaroid-media">Photos Coming Soon</div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">Poster Hall</span>
+                    <span class="polaroid-sub">Research Exchange</span>
+                  </div>
+                  <span class="polaroid-num">EVENT 03</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="Valedictory &amp; Awards">
+                <div class="polaroid-media">Photos Coming Soon</div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">Valedictory</span>
+                    <span class="polaroid-sub">Awards &amp; Closing</span>
+                  </div>
+                  <span class="polaroid-num">EVENT 04</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="folder-item" tabindex="0" role="button" aria-expanded="false" aria-label="Open Keynote &amp; Plenary Sessions folder">
-            <div class="folder-wrap">
-              <div class="folder-back">
-                <div class="folder-tab"></div>
-              </div>
-              <div class="folder-cards">
-                <div class="folder-card" data-caption="Keynote Sessions - Photo 1">
-                  <div class="folder-card-placeholder">
-                    <span>Plenary Address</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-                <div class="folder-card" data-caption="Keynote Sessions - Photo 2">
-                  <div class="folder-card-placeholder">
-                    <span>Invited Lectures</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-                <div class="folder-card" data-caption="Keynote Sessions - Photo 3">
-                  <div class="folder-card-placeholder">
-                    <span>Panel Discussion</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-              </div>
-              <div class="folder-front">
-                <h3 class="folder-title">Keynote &amp; Plenary Sessions</h3>
-                <p class="folder-meta"><span>Scientific Lectures</span><span>Click to open</span></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="folder-item" tabindex="0" role="button" aria-expanded="false" aria-label="Open Poster &amp; Research Exchange folder">
-            <div class="folder-wrap">
-              <div class="folder-back">
-                <div class="folder-tab"></div>
-              </div>
-              <div class="folder-cards">
-                <div class="folder-card" data-caption="Poster Sessions - Photo 1">
-                  <div class="folder-card-placeholder">
-                    <span>Poster Presentations</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-                <div class="folder-card" data-caption="Poster Sessions - Photo 2">
-                  <div class="folder-card-placeholder">
-                    <span>Research Scholars</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-                <div class="folder-card" data-caption="Poster Sessions - Photo 3">
-                  <div class="folder-card-placeholder">
-                    <span>Awards &amp; Valedictory</span>
-                    <small>Photos Coming Soon</small>
-                  </div>
-                </div>
-              </div>
-              <div class="folder-front">
-                <h3 class="folder-title">Poster &amp; Research Exchange</h3>
-                <p class="folder-meta"><span>Scholarly Interactions</span><span>Click to open</span></p>
-              </div>
-            </div>
+          <div class="lookbook-controls">
+            <button type="button" class="lookbook-toggle-btn" id="lookbook-toggle-btn" aria-expanded="true">
+              <span class="lookbook-dot" aria-hidden="true"></span>
+              <span id="lookbook-toggle-label">CLOSE FILE</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1630,30 +1678,31 @@
       });
 
       /* Frosted Folder Lookbook interactions */
-      var folders = document.querySelectorAll('.folder-item');
+      var binder = document.getElementById('lookbook-binder');
+      var toggleBtn = document.getElementById('lookbook-toggle-btn');
+      var toggleLabel = document.getElementById('lookbook-toggle-label');
       var modal = document.getElementById('lookbook-modal');
       var modalTitle = document.getElementById('lookbook-modal-title');
       var modalBody = document.getElementById('lookbook-modal-body');
       var modalClose = document.getElementById('lookbook-modal-close');
 
-      folders.forEach(function (folder) {
-        var wrap = folder.querySelector('.folder-wrap');
+      function setLookbookOpen(open) {
+        if (!binder) return;
+        binder.classList.toggle('is-open', open);
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (toggleLabel) toggleLabel.textContent = open ? 'CLOSE FILE' : 'OPEN FILE';
+      }
 
-        folder.addEventListener('mousemove', function (e) {
-          if (!wrap) return;
-          var rect = folder.getBoundingClientRect();
-          var x = (e.clientX - rect.left) / rect.width - 0.5;
-          var y = (e.clientY - rect.top) / rect.height - 0.5;
-          wrap.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+      if (toggleBtn && binder) {
+        toggleBtn.addEventListener('click', function () {
+          setLookbookOpen(!binder.classList.contains('is-open'));
         });
+      }
 
-        folder.addEventListener('mouseleave', function () {
-          if (wrap) wrap.style.transform = '';
-        });
-
-        folder.addEventListener('click', function (e) {
-          var card = e.target.closest('.folder-card');
-          if (card && folder.classList.contains('is-open') && modal && modalBody && modalTitle) {
+      if (binder) {
+        binder.addEventListener('click', function (e) {
+          var card = e.target.closest('.polaroid-card');
+          if (card && binder.classList.contains('is-open') && modal && modalBody && modalTitle) {
             e.stopPropagation();
             modalTitle.textContent = card.getAttribute('data-caption') || 'Previous Event Photo';
             var img = card.querySelector('img');
@@ -1663,19 +1712,9 @@
             modal.classList.add('is-visible');
             return;
           }
-
-          var isOpen = folder.classList.toggle('is-open');
-          folder.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          setLookbookOpen(!binder.classList.contains('is-open'));
         });
-
-        folder.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            var isOpen = folder.classList.toggle('is-open');
-            folder.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          }
-        });
-      });
+      }
 
       if (modal && modalClose) {
         modalClose.addEventListener('click', function () {
