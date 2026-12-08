@@ -187,9 +187,10 @@
     }
 
     .header-right {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .header-logo-right {
@@ -200,34 +201,59 @@
     }
 
     .nav-toggle {
-      display: none;
-      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
       border: 1px solid var(--border);
-      color: var(--ink);
+      color: var(--accent);
       border-radius: 4px;
-      padding: 5px 10px;
-      font-size: 1rem;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
+    .nav-toggle:hover {
+      background: var(--bg-alt);
+    }
+
     .main-nav {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      min-width: 240px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(26, 32, 44, 0.12);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 0;
+      z-index: 200;
+    }
+
+    .site-header.nav-open .main-nav {
       display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
     }
 
     .main-nav a {
-      color: var(--muted);
+      color: var(--ink);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      padding: 9px 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .main-nav a:last-child {
+      border-bottom: 0;
     }
 
     .main-nav a:hover,
     .main-nav a:focus-visible {
-      color: var(--ink);
-      text-decoration: underline;
+      background: var(--bg-alt);
+      color: var(--accent);
     }
 
     /* Official Conference Banner */
@@ -771,36 +797,8 @@
     }
 
     @media (max-width: 640px) {
-      .nav-toggle {
-        display: inline-block;
-      }
-
-      .header-inner {
-        flex-wrap: wrap;
-      }
-
       .header-right {
         gap: 10px;
-      }
-
-      .site-header.nav-open .header-right {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-
-      .main-nav {
-        display: none;
-        order: 3;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        padding-top: 12px;
-        border-top: 1px solid var(--border-light);
-      }
-
-      .site-header.nav-open .main-nav {
-        display: flex;
       }
 
       .themes-grid,
@@ -819,7 +817,7 @@
   <div class="institution-bar">
     <div class="institution-bar-inner">
       <span>Centre of Advanced Studies · Department of Chemistry · University of Rajasthan, Jaipur</span>
-      <span>Support: <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></span>
+      <span>2-3 January 2027</span>
     </div>
   </div>
 
@@ -835,20 +833,21 @@
       </a>
 
       <div class="header-right">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          ☰ Menu
+        </button>
+
         <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#themes">Themes</a>
           <a href="#guidelines">Registration &amp; Abstracts</a>
-          <a href="#dates">Dates</a>
+          <a href="#dates">Important Dates</a>
           <a href="#committee">Organizing Committees</a>
           <a href="#advisory-committee">Advisory Committee</a>
           <a href="#venue">Venue</a>
+          <a href="#support">Support</a>
           <a href="#faq">FAQ</a>
         </nav>
-
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-          ☰
-        </button>
       </div>
     </div>
   </header>
@@ -866,9 +865,9 @@
       <div class="notice-strip-inner">
         <div>
           <span class="notice-tag">Announcement</span>
-          FCASI-CUBE AI 2027 will be held on <strong>2-3 January 2027</strong> at the Department of Chemistry, University of Rajasthan, Jaipur. First Circular &amp; Abstract Portal forthcoming.
+          FCASI-CUBE AI 2027 will be held on <strong>2-3 January 2027</strong> at the Department of Chemistry, University of Rajasthan, Jaipur.
         </div>
-        <div><a href="mailto:fcasicube.uor@gmail.com" style="color: #ffffff; font-weight: 600;">fcasicube.uor@gmail.com</a></div>
+        <div><a href="#support" style="color: #ffffff; font-weight: 600;">Support &amp; Inquiries &rarr;</a></div>
       </div>
     </div>
 
@@ -904,10 +903,6 @@
             <li>
               <span class="fact-label">Conference Dates</span>
               <span class="fact-val">2-3 January 2027</span>
-            </li>
-            <li>
-              <span class="fact-label">Support Email</span>
-              <span class="fact-val"><a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></span>
             </li>
           </ul>
           <div class="qr-wrap">
@@ -955,13 +950,12 @@
         </div>
 
         <aside class="panel-card" id="organizer">
-          <h3>Host &amp; Contact</h3>
+          <h3>Organizing Institution</h3>
           <ul class="plain-list">
             <li><strong>Centre of Advanced Studies</strong></li>
             <li>Department of Chemistry</li>
             <li>University of Rajasthan, Jaipur, Rajasthan, India</li>
             <li>Dates: <strong>2-3 January 2027</strong></li>
-            <li>Support: <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></li>
             <li>Registration: <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Online Registration Form</a></li>
           </ul>
         </aside>
@@ -1033,7 +1027,7 @@
               <li><strong>Categories:</strong> Faculty &amp; Scientists · Research Scholars &amp; Students · Industry / International Delegates · Accompanying Persons</li>
               <li><strong>Registration Link:</strong> <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">https://forms.gle/2HiNt3iZqpbJ8Uuy5</a></li>
               <li><strong>Fee Details:</strong> To Be Announced in the First Circular</li>
-              <li><strong>Group Participation:</strong> Institutional group inquiries may be directed to <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></li>
+              <li><strong>Group Participation:</strong> For institutional group inquiries, please see the <a href="#support">Support</a> section below.</li>
               <li><strong>Mandatory Requirement:</strong> Presenting authors must complete registration for inclusion in the final scientific programme and abstract book.</li>
             </ul>
           </div>
@@ -1044,7 +1038,7 @@
               <li><strong>Presentation Modes:</strong> Invited Lectures, Oral Presentations, and Poster Sessions</li>
               <li><strong>Format:</strong> Single-page abstract prepared in the official conference template (Title, Authors, Affiliations, Background, Results, and Conclusions)</li>
               <li><strong>Poster Specifications:</strong> Standard academic poster dimensions will be specified in the acceptance circular.</li>
-              <li><strong>Submission Window:</strong> To Be Announced · Inquiries: <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></li>
+              <li><strong>Submission Deadline:</strong> 27 December 2026</li>
             </ul>
           </div>
         </div>
@@ -1078,17 +1072,17 @@
               <tr>
                 <td><strong>Abstract Submission Deadline</strong></td>
                 <td>Last date for submitting oral and poster presentation abstracts</td>
-                <td class="status-text">To Be Announced</td>
+                <td class="status-text">27 December 2026</td>
               </tr>
               <tr>
                 <td><strong>Notification of Acceptance</strong></td>
                 <td>Peer review confirmation and presentation mode assignment</td>
-                <td class="status-text">To Be Announced</td>
+                <td class="status-text">15 December 2026</td>
               </tr>
               <tr>
                 <td><strong>Registration Deadline</strong></td>
                 <td>Delegate, research scholar, and student registration closure</td>
-                <td class="status-text">To Be Announced</td>
+                <td class="status-text">28 December 2026</td>
               </tr>
               <tr>
                 <td><strong>Conference Dates</strong></td>
@@ -1117,7 +1111,6 @@
               <li><strong>Patron &amp; Chairperson:</strong> To Be Announced</li>
               <li><strong>Convener &amp; Organizing Secretaries:</strong> Department of Chemistry, University of Rajasthan</li>
               <li><strong>Local Organizing Committee:</strong> Faculty &amp; Scholars, Dept. of Chemistry, UoR</li>
-              <li><strong>Contact:</strong> <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></li>
             </ul>
           </div>
 
@@ -1158,8 +1151,37 @@
       </div>
     </section>
 
+    <!-- Support & Contact -->
+    <section class="section" id="support">
+      <div class="wrap">
+        <span class="eyebrow">Inquiries</span>
+        <h2 class="section-title">Support</h2>
+        <p class="lead">
+          For registration, abstract submission, or general conference inquiries, please reach out to our support team.
+        </p>
+
+        <div class="grid-equal">
+          <div class="panel-card">
+            <h3>Email Support</h3>
+            <ul class="plain-list">
+              <li><strong>Official Email:</strong> <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a></li>
+              <li><strong>Department:</strong> Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur</li>
+            </ul>
+          </div>
+
+          <div class="panel-card">
+            <h3>Contact Numbers</h3>
+            <ul class="plain-list">
+              <li><strong>Dr. Ramhari Meena:</strong> <a href="tel:+919462230068">+91 94622 30068</a></li>
+              <li><strong>Dr. Krishna Kumar Jhankal:</strong> <a href="tel:+919602804067">96028 04067</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="wrap">
         <span class="eyebrow">Information</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
@@ -1179,7 +1201,7 @@
           <details class="faq-item">
             <summary>How can I register or contact the organizers?</summary>
             <div class="faq-body">
-              You can register online via <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">https://forms.gle/2HiNt3iZqpbJ8Uuy5</a>. For inquiries, write to <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a>.
+              You can register online via <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">https://forms.gle/2HiNt3iZqpbJ8Uuy5</a>. For inquiries, please visit the <a href="#support">Support</a> section above.
             </div>
           </details>
         </div>
@@ -1192,7 +1214,7 @@
       <div>
         <strong>FCASI-CUBE AI 2027</strong><br>
         Centre of Advanced Studies · Department of Chemistry · University of Rajasthan, Jaipur, India<br>
-        <span style="display: inline-block; margin-top: 8px;">2-3 January 2027 &nbsp;|&nbsp; Support: <a href="mailto:fcasicube.uor@gmail.com" style="color: #ffffff;">fcasicube.uor@gmail.com</a></span>
+        <span style="display: inline-block; margin-top: 8px;">2-3 January 2027 &nbsp;|&nbsp; <a href="#support" style="color: #ffffff;">Support &amp; Contacts</a></span>
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#top">Top</a>
@@ -1203,6 +1225,7 @@
         <a href="#committee">Organizing Committees</a>
         <a href="#advisory-committee">Advisory Committee</a>
         <a href="#venue">Venue</a>
+        <a href="#support">Support</a>
       </nav>
     </div>
   </footer>
@@ -1215,7 +1238,8 @@
 
       if (!header || !toggle) return;
 
-      toggle.addEventListener('click', function () {
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
         var open = header.classList.toggle('nav-open');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
@@ -1225,6 +1249,13 @@
           header.classList.remove('nav-open');
           toggle.setAttribute('aria-expanded', 'false');
         });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!header.contains(e.target)) {
+          header.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
       });
     })();
   </script>
