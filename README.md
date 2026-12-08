@@ -1,19 +1,42 @@
-# FCASI-CUBE AI 2027 (`fcasi.cube.ai.2027`)
+# FCASI-CUBE AI 2027 - Website's source repository
 
-Official landing page for the **International Conference on Frontiers at the Chemistry-Allied Sciences Interface (FCASI-CUBE AI 2027)**, organized by the **Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur**.
+Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur
 
-## Files
+![FCASI-CUBE AI 2027 Official Banner](fcasi-banner.jpg)
 
-- `index.html` — Responsive conference website with semantic HTML, JSON-LD `Event` structured data, Open Graph/Twitter meta tags, and prominent `fcasi.cube.ai.2027` indexing signals.
-- `robots.txt` — Allows search engine crawlers to index the site.
+International Conference on Chemistry Unified with Biosciences and Emerging AI (Frontiers at the Chemistry-Allied Sciences Interface).
 
-## Making It Searchable on Browsers by `fcasi.cube.ai.2027`
+- **Dates:** 2-3 January 2027
+- **Venue:** Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur, India
+- **Registration:** [Online Registration Form](https://forms.gle/2HiNt3iZqpbJ8Uuy5)
+- **Support Email:** [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
 
-Search engines (Google, Bing, DuckDuckGo) cannot index local files on your computer. To make the site appear when someone searches **`fcasi.cube.ai.2027`** in a browser:
+## Open source contributions
 
-1. **Publish to a public web host**, such as:
-   - **GitHub Pages** (push this repo to GitHub and enable *Settings → Pages*),
-   - **Netlify / Vercel / Cloudflare Pages** (drag-and-drop or connect the repo), or
-   - Your **University of Rajasthan** web server.
-2. **Submit the live URL to Google Search Console** (`https://search.google.com/search-console`) and **Bing Webmaster Tools**, then request indexing for `index.html`.
-3. *(Optional)* Add a `sitemap.xml` pointing to your live URL and reference it in `robots.txt`.
+We gratefully acknowledge the faculty, researchers, scholars, and students contributing to **FCASI-CUBE AI 2027** and the Department of Chemistry community.
+
+This repository is open source. Committee members, researchers, and students are welcome to contribute updates to scientific tracks, schedules, speaker profiles, circulars, and submission guidelines. Use the source repository above to browse the code or propose changes.
+
+## Website and source code
+
+Live website: [fcasi-cube-ai-2027.github.io](https://fcasi-cube-ai-2027.github.io/) · Source code: [fcasi-cube-ai-2027/fcasi-cube-ai-2027.github.io](https://github.com/fcasi-cube-ai-2027/fcasi-cube-ai-2027.github.io)
+
+## Credits
+
+<img src="fcasi-cube-ai-logo.jpg" alt="FCASI CUBE AI Logo" width="160">
+
+| Contributor | Contribution |
+| --- | --- |
+| [Sarthak Yadav](https://github.com/sarthak2633u) | Web development and UI design |
+
+For conference support and inquiries:
+- **Dr. Ramhari Meena** — `+91 94622 30068` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
+- **Dr. Krishna Kumar Jhankal** — `+91 96028 04067` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
+
+## Would like to contribute?
+
+To edit the website locally, clone or download this repository, then edit `index.html` in a code editor such as Visual Studio Code. Keep the image assets (`fcasi-banner.jpg`, `fcasi-cube-ai-logo.jpg`, `rajasthan-university-logo.png`, and `registration-qr.jpg`) alongside `index.html`. Open `index.html` in a browser to preview your changes.
+
+To preview the site via a local server, run `python -m http.server 8000` in the repository folder and visit `http://localhost:8000`.
+
+Local edits do not change the live website. Publishing requires write access to this repository and pushing changes to its GitHub Pages branch (`main`).
