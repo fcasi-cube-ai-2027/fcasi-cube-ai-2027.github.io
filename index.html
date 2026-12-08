@@ -697,19 +697,24 @@
 
     .lookbook-binder {
       position: relative;
-      max-width: 720px;
-      height: 330px;
+      max-width: 340px;
+      height: 340px;
       margin: 0 auto;
       perspective: 1400px;
       cursor: pointer;
+      transition: max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lookbook-binder.is-open {
+      max-width: 720px;
     }
 
     .lookbook-pages {
       position: absolute;
       top: 10px;
-      right: 16px;
+      right: 8px;
       bottom: 10px;
-      left: 50%;
+      left: 16px;
       background: repeating-linear-gradient(
         to bottom,
         #f8fafc 0px,
@@ -721,14 +726,19 @@
         6px 0 0 #e2e8f0,
         12px 0 0 #cbd5e1,
         0 18px 40px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.4s ease;
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lookbook-binder.is-open .lookbook-pages {
+      left: 50%;
+      right: 16px;
     }
 
     .lookbook-cover {
       position: absolute;
       top: 0;
-      left: 24px;
-      right: 24px;
+      left: 0;
+      right: 16px;
       bottom: 0;
       background: linear-gradient(135deg, rgba(44, 118, 134, 0.82) 0%, rgba(22, 66, 82, 0.88) 100%);
       backdrop-filter: blur(18px);
@@ -739,7 +749,7 @@
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      padding: 32px 36px;
+      padding: 32px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -983,8 +993,7 @@
 
     @media (max-width: 740px) {
       .lookbook-binder {
-        height: auto;
-        min-height: 280px;
+        height: 320px;
       }
 
       .lookbook-binder.is-open {
@@ -992,6 +1001,11 @@
       }
 
       .lookbook-polaroids {
+        display: none;
+      }
+
+      .lookbook-binder.is-open .lookbook-polaroids {
+        display: flex;
         position: relative;
         inset: auto;
         flex-wrap: wrap;
@@ -1482,7 +1496,7 @@
         </p>
 
         <div class="lookbook-stage">
-          <div class="lookbook-binder is-open" id="lookbook-binder" tabindex="0" role="region" aria-label="Previous Events Lookbook">
+          <div class="lookbook-binder" id="lookbook-binder" tabindex="0" role="region" aria-label="Previous Events Lookbook">
             <div class="lookbook-pages" aria-hidden="true"></div>
             <div class="lookbook-cover">
               <div class="lookbook-cover-text">
@@ -1543,9 +1557,9 @@
           </div>
 
           <div class="lookbook-controls">
-            <button type="button" class="lookbook-toggle-btn" id="lookbook-toggle-btn" aria-expanded="true">
+            <button type="button" class="lookbook-toggle-btn" id="lookbook-toggle-btn" aria-expanded="false">
               <span class="lookbook-dot" aria-hidden="true"></span>
-              <span id="lookbook-toggle-label">CLOSE FILE</span>
+              <span id="lookbook-toggle-label">OPEN FILE</span>
             </button>
           </div>
         </div>
