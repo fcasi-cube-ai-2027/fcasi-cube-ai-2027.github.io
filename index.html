@@ -83,10 +83,12 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
       margin: 0;
+      overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
       background: var(--bg);
@@ -985,32 +987,24 @@
     }
 
     @media (max-width: 740px) {
+      .lookbook-stage {
+        padding: 28px 12px 24px;
+      }
+
       .lookbook-binder {
-        height: 320px;
+        height: 300px;
       }
 
-      .lookbook-binder.is-open {
-        height: auto;
-      }
-
-      .lookbook-polaroids {
-        display: none;
-      }
-
-      .lookbook-binder.is-open .lookbook-polaroids {
-        display: flex;
-        position: relative;
-        inset: auto;
-        flex-wrap: wrap;
-        padding: 16px 8px;
+      .lookbook-cover {
+        padding: 24px 20px;
       }
 
       .polaroid-card {
-        width: calc(50% - 10px);
+        width: 142px;
       }
 
       .polaroid-media {
-        height: 140px;
+        height: 145px;
       }
     }
 
@@ -1067,11 +1061,22 @@
     .footer-inner {
       max-width: 1080px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 24px;
-      align-items: flex-start;
+      align-items: end;
+    }
+
+    .footer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #f6e05e;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      justify-self: end;
     }
 
     footer strong {
@@ -1125,8 +1130,50 @@
     }
 
     @media (max-width: 640px) {
-      .header-right {
+      .site-header {
+        padding: 10px 14px;
+      }
+
+      .header-inner {
         gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .brand-mark,
+      .header-logo-right {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-title {
+        font-size: 0.96rem;
+      }
+
+      .header-right {
+        gap: 8px;
+      }
+
+      .nav-toggle {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 36px 18px 42px;
+      }
+
+      .hero-emblem {
+        width: 52px;
+        height: 52px;
+      }
+
+      .section {
+        padding: 42px 18px;
       }
 
       .themes-grid,
@@ -1137,6 +1184,14 @@
 
       .quick-tile {
         border-right: 0;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-credit {
+        justify-self: start;
       }
     }
   </style>
@@ -1720,7 +1775,7 @@
   </main>
 
   <footer>
-    <div class="footer-inner" style="display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end;">
+    <div class="footer-inner">
       <div>
         <strong>FCASI-CUBE AI 2027</strong><br>
         Centre of Advanced Studies · Department of Chemistry · University of Rajasthan, Jaipur, India<br>
@@ -1738,7 +1793,7 @@
           <a href="#support">Support</a>
         </nav>
       </div>
-      <a href="https://github.com/fcasi-cube-ai-2027/fcasi-cube-ai-2027.github.io/blob/main/README.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 12px; color: #f6e05e; text-decoration: none; font-weight: 600; font-size: 0.92rem; white-space: nowrap; justify-self: end;">
+      <a class="footer-credit" href="https://github.com/fcasi-cube-ai-2027/fcasi-cube-ai-2027.github.io/blob/main/README.md" target="_blank" rel="noopener noreferrer">
         <span>Made with ❤️ by CCT Students</span>
         <img src="cct-students-logo.svg" alt="CCT Students Logo" width="44" height="44" style="background: #ffffff; border-radius: 6px; padding: 2px; display: block;">
       </a>
