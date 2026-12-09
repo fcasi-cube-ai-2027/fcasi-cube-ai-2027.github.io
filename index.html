@@ -800,12 +800,19 @@
 
     .lookbook-polaroids {
       position: absolute;
-      inset: 22px 0;
+      inset: 16px 8px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 12px 16px;
+      overflow-x: auto;
+      overflow-y: visible;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(165, 228, 240, 0.45) transparent;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
       z-index: 5;
     }
 
@@ -818,7 +825,7 @@
       opacity: 0;
       transform: translateY(24px) scale(0.84);
       transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.4s ease,
         box-shadow 0.25s ease;
       flex-shrink: 0;
@@ -827,30 +834,16 @@
 
     .lookbook-binder.is-open .lookbook-polaroids {
       pointer-events: auto;
+      opacity: 1;
     }
 
     .lookbook-binder.is-open .polaroid-card {
       opacity: 1;
+      transform: rotate(-1.5deg);
     }
 
-    .lookbook-binder.is-open .polaroid-card:nth-child(1) {
-      transform: translateX(-6px) rotate(-2.5deg);
-      transition-delay: 0.06s;
-    }
-
-    .lookbook-binder.is-open .polaroid-card:nth-child(2) {
-      transform: translateY(-4px) rotate(1deg);
-      transition-delay: 0.12s;
-    }
-
-    .lookbook-binder.is-open .polaroid-card:nth-child(3) {
-      transform: translateY(2px) rotate(-1deg);
-      transition-delay: 0.18s;
-    }
-
-    .lookbook-binder.is-open .polaroid-card:nth-child(4) {
-      transform: translateX(6px) rotate(2.5deg);
-      transition-delay: 0.24s;
+    .lookbook-binder.is-open .polaroid-card:nth-child(even) {
+      transform: translateY(-4px) rotate(1.5deg);
     }
 
     .lookbook-binder.is-open .polaroid-card:hover {
@@ -1500,57 +1493,156 @@
             <div class="lookbook-pages" aria-hidden="true"></div>
             <div class="lookbook-cover">
               <div class="lookbook-cover-text">
-                <span class="lookbook-cover-label">FCASI Series Archive</span>
+                <span class="lookbook-cover-label">FCASI Series Archive · 13 Photos</span>
                 <h3 class="lookbook-cover-title">Previous Events</h3>
                 <p class="lookbook-cover-sub">Department of Chemistry · University of Rajasthan</p>
               </div>
               <div class="lookbook-cover-text" style="font-size: 0.78rem; color: rgba(226, 244, 248, 0.75);">
-                Click to open lookbook &rarr;
+                Tap to open lookbook &rarr;
               </div>
             </div>
 
             <div class="lookbook-polaroids">
-              <div class="polaroid-card" data-caption="Inaugural Session">
-                <div class="polaroid-media">Photos Coming Soon</div>
+              <div class="polaroid-card" data-caption="Audience &amp; Delegates - FCASI Series">
+                <div class="polaroid-media"><img src="previous-events/event-01.jpg" alt="Audience and delegates at FCASI conference" loading="lazy"></div>
                 <div class="polaroid-meta">
                   <div>
-                    <span class="polaroid-title">Inaugural</span>
-                    <span class="polaroid-sub">Opening Ceremony</span>
+                    <span class="polaroid-title">Delegates</span>
+                    <span class="polaroid-sub">Conference Hall</span>
                   </div>
-                  <span class="polaroid-num">EVENT 01</span>
+                  <span class="polaroid-num">01 / 13</span>
                 </div>
               </div>
 
-              <div class="polaroid-card" data-caption="Keynote &amp; Plenary Lectures">
-                <div class="polaroid-media">Photos Coming Soon</div>
+              <div class="polaroid-card" data-caption="Organizing Team &amp; Guests - FCASI Series">
+                <div class="polaroid-media"><img src="previous-events/event-02.jpg" alt="Organizing team and guests at FCASI conference" loading="lazy"></div>
                 <div class="polaroid-meta">
                   <div>
-                    <span class="polaroid-title">Keynote</span>
-                    <span class="polaroid-sub">Plenary Sessions</span>
+                    <span class="polaroid-title">Organizers</span>
+                    <span class="polaroid-sub">Invited Guests</span>
                   </div>
-                  <span class="polaroid-num">EVENT 02</span>
+                  <span class="polaroid-num">02 / 13</span>
                 </div>
               </div>
 
-              <div class="polaroid-card" data-caption="Poster Presentations">
-                <div class="polaroid-media">Photos Coming Soon</div>
+              <div class="polaroid-card" data-caption="FCASI-2018 - Memento Presentation">
+                <div class="polaroid-media"><img src="previous-events/event-03.jpg" alt="FCASI-2018 memento presentation" loading="lazy"></div>
                 <div class="polaroid-meta">
                   <div>
-                    <span class="polaroid-title">Poster Hall</span>
-                    <span class="polaroid-sub">Research Exchange</span>
+                    <span class="polaroid-title">FCASI-2018</span>
+                    <span class="polaroid-sub">Memento</span>
                   </div>
-                  <span class="polaroid-num">EVENT 03</span>
+                  <span class="polaroid-num">03 / 13</span>
                 </div>
               </div>
 
-              <div class="polaroid-card" data-caption="Valedictory &amp; Awards">
-                <div class="polaroid-media">Photos Coming Soon</div>
+              <div class="polaroid-card" data-caption="FCASI Series - Felicitation Ceremony">
+                <div class="polaroid-media"><img src="previous-events/event-04.jpg" alt="FCASI felicitation ceremony" loading="lazy"></div>
                 <div class="polaroid-meta">
                   <div>
-                    <span class="polaroid-title">Valedictory</span>
-                    <span class="polaroid-sub">Awards &amp; Closing</span>
+                    <span class="polaroid-title">Felicitation</span>
+                    <span class="polaroid-sub">Honouring Guests</span>
                   </div>
-                  <span class="polaroid-num">EVENT 04</span>
+                  <span class="polaroid-num">04 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2018 - Honouring Dignitaries">
+                <div class="polaroid-media"><img src="previous-events/event-05.jpg" alt="FCASI-2018 honouring dignitaries" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2018</span>
+                    <span class="polaroid-sub">Dignitaries</span>
+                  </div>
+                  <span class="polaroid-num">05 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2018 - Keynote Felicitation">
+                <div class="polaroid-media"><img src="previous-events/event-06.jpg" alt="FCASI-2018 keynote felicitation" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2018</span>
+                    <span class="polaroid-sub">Keynote Speaker</span>
+                  </div>
+                  <span class="polaroid-num">06 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI Series - Guest Felicitation">
+                <div class="polaroid-media"><img src="previous-events/event-07.jpg" alt="FCASI guest felicitation" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">Felicitation</span>
+                    <span class="polaroid-sub">Guest Lecture</span>
+                  </div>
+                  <span class="polaroid-num">07 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2016 - International Felicitation">
+                <div class="polaroid-media"><img src="previous-events/event-08.jpg" alt="FCASI-2016 international guest felicitation" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2016</span>
+                    <span class="polaroid-sub">International Guest</span>
+                  </div>
+                  <span class="polaroid-num">08 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI Series - Memento Presentation">
+                <div class="polaroid-media"><img src="previous-events/event-09.jpg" alt="FCASI memento presentation" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">Appreciation</span>
+                    <span class="polaroid-sub">Memento</span>
+                  </div>
+                  <span class="polaroid-num">09 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2016 - Group Photograph">
+                <div class="polaroid-media"><img src="previous-events/event-10.jpg" alt="FCASI-2016 group photograph" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2016</span>
+                    <span class="polaroid-sub">Group Photo</span>
+                  </div>
+                  <span class="polaroid-num">10 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2016 - Press Coverage">
+                <div class="polaroid-media"><img src="previous-events/event-11.jpg" alt="FCASI-2016 press coverage" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2016</span>
+                    <span class="polaroid-sub">Press Coverage</span>
+                  </div>
+                  <span class="polaroid-num">11 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2018 - Inaugural Address">
+                <div class="polaroid-media"><img src="previous-events/event-12.jpg" alt="FCASI-2018 inaugural address" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2018</span>
+                    <span class="polaroid-sub">Inaugural</span>
+                  </div>
+                  <span class="polaroid-num">12 / 13</span>
+                </div>
+              </div>
+
+              <div class="polaroid-card" data-caption="FCASI-2018 - Souvenir Release">
+                <div class="polaroid-media"><img src="previous-events/event-13.jpg" alt="FCASI-2018 souvenir release" loading="lazy"></div>
+                <div class="polaroid-meta">
+                  <div>
+                    <span class="polaroid-title">FCASI-2018</span>
+                    <span class="polaroid-sub">Souvenir Release</span>
+                  </div>
+                  <span class="polaroid-num">13 / 13</span>
                 </div>
               </div>
             </div>
@@ -1657,7 +1749,11 @@
     <div class="lookbook-modal-box">
       <div class="lookbook-modal-head">
         <strong id="lookbook-modal-title" style="font-family: Georgia, serif; color: var(--accent);">Event Photo</strong>
-        <button type="button" class="lookbook-modal-close" id="lookbook-modal-close">Close</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="lookbook-modal-close" id="lookbook-modal-prev">&larr; Prev</button>
+          <button type="button" class="lookbook-modal-close" id="lookbook-modal-next">Next &rarr;</button>
+          <button type="button" class="lookbook-modal-close" id="lookbook-modal-close">Close</button>
+        </div>
       </div>
       <div id="lookbook-modal-body" style="text-align: center;"></div>
     </div>
@@ -1699,6 +1795,22 @@
       var modalTitle = document.getElementById('lookbook-modal-title');
       var modalBody = document.getElementById('lookbook-modal-body');
       var modalClose = document.getElementById('lookbook-modal-close');
+      var modalPrev = document.getElementById('lookbook-modal-prev');
+      var modalNext = document.getElementById('lookbook-modal-next');
+      var polaroidCards = Array.prototype.slice.call(document.querySelectorAll('.polaroid-card'));
+      var currentModalIdx = 0;
+
+      function showModalAt(idx) {
+        if (!polaroidCards.length || !modal || !modalBody || !modalTitle) return;
+        currentModalIdx = (idx + polaroidCards.length) % polaroidCards.length;
+        var card = polaroidCards[currentModalIdx];
+        modalTitle.textContent = card.getAttribute('data-caption') || 'Previous Event Photo';
+        var img = card.querySelector('img');
+        modalBody.innerHTML = img
+          ? '<img src="' + img.src + '" alt="' + img.alt + '" style="max-width:100%; max-height:70vh; border-radius:6px;">'
+          : '<div style="padding: 40px 20px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; color: var(--muted);">Photos for this session will be added soon.</div>';
+        modal.classList.add('is-visible');
+      }
 
       function setLookbookOpen(open) {
         if (!binder) return;
@@ -1716,19 +1828,17 @@
       if (binder) {
         binder.addEventListener('click', function (e) {
           var card = e.target.closest('.polaroid-card');
-          if (card && binder.classList.contains('is-open') && modal && modalBody && modalTitle) {
+          if (card && binder.classList.contains('is-open')) {
             e.stopPropagation();
-            modalTitle.textContent = card.getAttribute('data-caption') || 'Previous Event Photo';
-            var img = card.querySelector('img');
-            modalBody.innerHTML = img
-              ? '<img src="' + img.src + '" alt="' + img.alt + '" style="max-width:100%; max-height:70vh; border-radius:6px;">'
-              : '<div style="padding: 40px 20px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; color: var(--muted);">Photos for this session will be added soon.</div>';
-            modal.classList.add('is-visible');
+            showModalAt(polaroidCards.indexOf(card));
             return;
           }
           setLookbookOpen(!binder.classList.contains('is-open'));
         });
       }
+
+      if (modalPrev) modalPrev.addEventListener('click', function () { showModalAt(currentModalIdx - 1); });
+      if (modalNext) modalNext.addEventListener('click', function () { showModalAt(currentModalIdx + 1); });
 
       if (modal && modalClose) {
         modalClose.addEventListener('click', function () {
