@@ -1008,6 +1008,218 @@
       }
     }
 
+    /* Connected Carousel - Speakers */
+    .speaker-stage {
+      margin-top: 26px;
+      background: radial-gradient(circle at 50% 45%, #161b22 0%, #0b0e13 100%);
+      border: 1px solid #1e2631;
+      border-radius: 14px;
+      padding: 40px 20px 30px;
+      overflow: hidden;
+    }
+
+    .connected-carousel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .cc-side-pill {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #171b22;
+      border: 1px solid #28303d;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.25s ease;
+    }
+
+    .cc-side-pill:hover {
+      border-color: #4b5c73;
+      transform: translateY(-4px);
+    }
+
+    .cc-side-outer {
+      width: 56px;
+      height: 196px;
+      opacity: 0.65;
+    }
+
+    .cc-side-inner {
+      width: 82px;
+      height: 274px;
+      opacity: 0.9;
+    }
+
+    .cc-pill-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cc-pill-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #1f2835 0%, #11161e 100%);
+      color: #8b9bb0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    .cc-main-card {
+      flex: 1 1 560px;
+      max-width: 620px;
+      min-height: 330px;
+      background: #161a20;
+      border: 1px solid #2a313c;
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 24px;
+      align-items: stretch;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cc-main-card.is-switching {
+      opacity: 0.35;
+      transform: scale(0.985);
+    }
+
+    .cc-main-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cc-main-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: #ffffff;
+      margin: 0 0 14px;
+    }
+
+    .cc-main-quote {
+      font-size: 0.92rem;
+      color: #9aa5b5;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cc-main-author {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #252c37;
+    }
+
+    .cc-main-name {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .cc-main-role {
+      display: block;
+      font-size: 0.8rem;
+      color: #7c899c;
+      margin-top: 2px;
+    }
+
+    .cc-main-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #212a36 0%, #11161e 100%);
+      border: 1px solid #2b3442;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #8b9bb0;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .cc-main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cc-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .cc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #475569;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .cc-dot.is-active {
+      width: 22px;
+      background: #3b82f6;
+    }
+
+    @media (max-width: 860px) {
+      .cc-side-outer {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .speaker-stage {
+        padding: 24px 14px 22px;
+      }
+
+      .cc-side-inner {
+        display: none;
+      }
+
+      .cc-main-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 16px;
+        min-height: 0;
+      }
+
+      .cc-main-photo {
+        order: -1;
+        height: 220px;
+      }
+
+      .cc-main-title {
+        font-size: 1.3rem;
+      }
+    }
+
     /* FAQ */
     .faq-list {
       margin-top: 18px;
@@ -1223,6 +1435,7 @@
         <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#themes">Themes</a>
+          <a href="#speakers">Speakers</a>
           <a href="#guidelines">Registration &amp; Abstracts</a>
           <a href="#dates">Important Dates</a>
           <a href="#committee">Organizing Committees</a>
@@ -1401,8 +1614,47 @@
       </div>
     </section>
 
+    <!-- Keynote & Invited Speakers (Connected Carousel) -->
+    <section class="section" id="speakers">
+      <div class="wrap">
+        <span class="eyebrow">Plenary &amp; Invited Talks</span>
+        <h2 class="section-title">Speakers</h2>
+        <p class="lead">
+          Distinguished plenary, keynote, and invited speakers for FCASI-CUBE AI 2027. Click any card or indicator below to browse.
+        </p>
+
+        <div class="speaker-stage">
+          <div class="connected-carousel" id="connected-carousel">
+            <button type="button" class="cc-side-pill cc-side-outer" id="cc-prev-2" aria-label="Previous speaker 2"></button>
+            <button type="button" class="cc-side-pill cc-side-inner" id="cc-prev-1" aria-label="Previous speaker"></button>
+
+            <article class="cc-main-card" id="cc-main-card">
+              <div class="cc-main-copy">
+                <div>
+                  <h3 class="cc-main-title" id="cc-title">Plenary Speaker 01</h3>
+                  <p class="cc-main-quote" id="cc-quote">Keynote address on emerging frontiers uniting chemical sciences, biosciences, and artificial intelligence.</p>
+                </div>
+                <div class="cc-main-author">
+                  <span class="cc-main-name" id="cc-name">Speaker To Be Announced</span>
+                  <span class="cc-main-role" id="cc-role">Plenary Session · FCASI-CUBE AI 2027</span>
+                </div>
+              </div>
+              <div class="cc-main-photo" id="cc-photo">
+                <span>Speaker Photo<br>Coming Soon</span>
+              </div>
+            </article>
+
+            <button type="button" class="cc-side-pill cc-side-inner" id="cc-next-1" aria-label="Next speaker"></button>
+            <button type="button" class="cc-side-pill cc-side-outer" id="cc-next-2" aria-label="Next speaker 2"></button>
+          </div>
+
+          <div class="cc-dots" id="cc-dots" role="tablist" aria-label="Speaker selector"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Registration & Abstract Submission Guidelines -->
-    <section class="section" id="guidelines">
+    <section class="section section-alt" id="guidelines">
       <div class="wrap">
         <span class="eyebrow">Participation &amp; Submissions</span>
         <h2 class="section-title">Registration &amp; Abstract Submission</h2>
@@ -1435,7 +1687,7 @@
     </section>
 
     <!-- Important Dates Table -->
-    <section class="section section-alt" id="dates">
+    <section class="section" id="dates">
       <div class="wrap">
         <span class="eyebrow">Schedule &amp; Deadlines</span>
         <h2 class="section-title">Important Dates</h2>
@@ -1485,7 +1737,7 @@
     </section>
 
     <!-- Organizing Committees & Advisory Committee -->
-    <section class="section" id="committee">
+    <section class="section section-alt" id="committee">
       <div class="wrap">
         <span class="eyebrow">Governance &amp; Downloads</span>
         <h2 class="section-title">Organizing Committees &amp; Advisory Committee</h2>
@@ -1516,7 +1768,7 @@
     </section>
 
     <!-- Venue & Host City -->
-    <section class="section section-alt" id="venue">
+    <section class="section" id="venue">
       <div class="wrap grid-equal">
         <div class="panel-card">
           <h3>Host Institute: Department of Chemistry, University of Rajasthan</h3>
@@ -1541,7 +1793,7 @@
     </section>
 
     <!-- Previous Events (Frosted Folder Lookbook) -->
-    <section class="section" id="previous-events">
+    <section class="section section-alt" id="previous-events">
       <div class="wrap">
         <span class="eyebrow">Archives &amp; Gallery</span>
         <h2 class="section-title">Previous Events</h2>
@@ -1720,7 +1972,7 @@
     </section>
 
     <!-- Support & Contact -->
-    <section class="section section-alt" id="support">
+    <section class="section" id="support">
       <div class="wrap">
         <span class="eyebrow">Inquiries</span>
         <h2 class="section-title">Support</h2>
@@ -1752,7 +2004,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="wrap">
         <span class="eyebrow">Information</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
@@ -1793,6 +2045,7 @@
             <a href="#top">Top</a>
             <a href="#about">About</a>
             <a href="#themes">Themes</a>
+            <a href="#speakers">Speakers</a>
             <a href="#guidelines">Registration &amp; Abstracts</a>
             <a href="#dates">Dates</a>
           </div>
@@ -1914,6 +2167,129 @@
         modal.addEventListener('click', function (e) {
           if (e.target === modal) modal.classList.remove('is-visible');
         });
+      }
+
+      /* Connected Carousel - Speakers */
+      var speakers = [
+        {
+          title: 'Plenary Speaker 01',
+          quote: '"Keynote address on emerging frontiers uniting chemical sciences, biosciences, and artificial intelligence."',
+          name: 'To Be Announced',
+          role: 'Plenary Lecture · FCASI-CUBE AI 2027',
+          label: 'SPEAKER 01',
+          img: ''
+        },
+        {
+          title: 'Keynote Speaker 02',
+          quote: '"Interdisciplinary perspectives in medicinal chemistry, chemical biology, and translational drug discovery."',
+          name: 'To Be Announced',
+          role: 'Keynote Address · FCASI-CUBE AI 2027',
+          label: 'SPEAKER 02',
+          img: ''
+        },
+        {
+          title: 'Invited Speaker 03',
+          quote: '"Machine learning, cheminformatics, and computational modeling for next-generation molecular design."',
+          name: 'To Be Announced',
+          role: 'Invited Talk · FCASI-CUBE AI 2027',
+          label: 'SPEAKER 03',
+          img: ''
+        },
+        {
+          title: 'Invited Speaker 04',
+          quote: '"Sustainable catalysis, green synthesis, and functional nanomaterials for clean energy applications."',
+          name: 'To Be Announced',
+          role: 'Invited Talk · FCASI-CUBE AI 2027',
+          label: 'SPEAKER 04',
+          img: ''
+        },
+        {
+          title: 'Invited Speaker 05',
+          quote: '"Bridging academic research and industrial innovation across chemistry and allied sciences."',
+          name: 'To Be Announced',
+          role: 'Invited Talk · FCASI-CUBE AI 2027',
+          label: 'SPEAKER 05',
+          img: ''
+        }
+      ];
+
+      var ccMain = document.getElementById('cc-main-card');
+      var ccTitle = document.getElementById('cc-title');
+      var ccQuote = document.getElementById('cc-quote');
+      var ccName = document.getElementById('cc-name');
+      var ccRole = document.getElementById('cc-role');
+      var ccPhoto = document.getElementById('cc-photo');
+      var ccDots = document.getElementById('cc-dots');
+      var ccPrev2 = document.getElementById('cc-prev-2');
+      var ccPrev1 = document.getElementById('cc-prev-1');
+      var ccNext1 = document.getElementById('cc-next-1');
+      var ccNext2 = document.getElementById('cc-next-2');
+      var ccIndex = 0;
+
+      function renderSidePill(el, speaker) {
+        if (!el) return;
+        el.innerHTML = speaker.img
+          ? '<img class="cc-pill-img" src="' + speaker.img + '" alt="' + speaker.name + '">'
+          : '<div class="cc-pill-placeholder">' + speaker.label + '</div>';
+      }
+
+      function renderCarousel(newIndex, animate) {
+        if (!ccMain) return;
+        var n = speakers.length;
+        ccIndex = ((newIndex % n) + n) % n;
+
+        function applyContent() {
+          var s = speakers[ccIndex];
+          if (ccTitle) ccTitle.textContent = s.title;
+          if (ccQuote) ccQuote.textContent = s.quote;
+          if (ccName) ccName.textContent = s.name;
+          if (ccRole) ccRole.textContent = s.role;
+          if (ccPhoto) {
+            ccPhoto.innerHTML = s.img
+              ? '<img src="' + s.img + '" alt="' + s.name + '">'
+              : '<span>' + s.label + '<br>Photo Coming Soon</span>';
+          }
+
+          renderSidePill(ccPrev2, speakers[(ccIndex - 2 + n) % n]);
+          renderSidePill(ccPrev1, speakers[(ccIndex - 1 + n) % n]);
+          renderSidePill(ccNext1, speakers[(ccIndex + 1) % n]);
+          renderSidePill(ccNext2, speakers[(ccIndex + 2) % n]);
+
+          if (ccDots) {
+            Array.prototype.forEach.call(ccDots.children, function (dot, idx) {
+              dot.classList.toggle('is-active', idx === ccIndex);
+              dot.setAttribute('aria-selected', idx === ccIndex ? 'true' : 'false');
+            });
+          }
+        }
+
+        if (animate) {
+          ccMain.classList.add('is-switching');
+          setTimeout(function () {
+            applyContent();
+            ccMain.classList.remove('is-switching');
+          }, 140);
+        } else {
+          applyContent();
+        }
+      }
+
+      if (ccDots && ccMain) {
+        speakers.forEach(function (s, idx) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'cc-dot' + (idx === 0 ? ' is-active' : '');
+          dot.setAttribute('aria-label', s.title);
+          dot.addEventListener('click', function () { renderCarousel(idx, true); });
+          ccDots.appendChild(dot);
+        });
+
+        if (ccPrev2) ccPrev2.addEventListener('click', function () { renderCarousel(ccIndex - 2, true); });
+        if (ccPrev1) ccPrev1.addEventListener('click', function () { renderCarousel(ccIndex - 1, true); });
+        if (ccNext1) ccNext1.addEventListener('click', function () { renderCarousel(ccIndex + 1, true); });
+        if (ccNext2) ccNext2.addEventListener('click', function () { renderCarousel(ccIndex + 2, true); });
+
+        renderCarousel(0, false);
       }
     })();
   </script>
