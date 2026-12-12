@@ -1232,39 +1232,51 @@
       }
     }
 
-    /* Committees Table */
-    .committee-patron {
-      text-align: center;
-      padding: 26px 24px;
+    /* Committees Layout (Patron + 2-Column Organizing & Advisory Cards) */
+    .patron-showcase {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-bottom: 0;
+      border-radius: 14px;
+      padding: 28px 32px;
+      max-width: 720px;
+      margin: 0 auto 28px;
+      box-shadow: 0 10px 28px rgba(27, 42, 61, 0.05);
+      text-align: center;
+    }
+
+    .patron-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--subtle);
+      display: inline-block;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #d4a64a;
+    }
+
+    .patron-profile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      text-align: left;
     }
 
     .committee-patron-img {
-      width: 116px;
-      height: 116px;
+      width: 118px;
+      height: 118px;
       object-fit: cover;
       object-position: top center;
       border-radius: 50%;
       border: 2px solid var(--border);
-      display: block;
-      margin: 0 auto 14px;
-    }
-
-    .committee-patron-role {
-      font-size: 1.02rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--subtle);
-      display: block;
-      margin-bottom: 6px;
+      flex-shrink: 0;
     }
 
     .committee-patron-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--accent);
       display: block;
@@ -1272,66 +1284,107 @@
     }
 
     .committee-patron-affil {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--muted);
       display: block;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .committee-table-wrap {
-      border: 1px solid var(--border);
+    .committees-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .committee-box {
       background: #ffffff;
-      overflow-x: auto;
-    }
-
-    .committee-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    .committee-table td {
-      width: 50%;
-      padding: 18px 22px;
       border: 1px solid var(--border);
-      vertical-align: top;
-      text-align: center;
-      font-size: 1rem;
-      color: var(--ink);
-      line-height: 1.65;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(27, 42, 61, 0.04);
     }
 
-    .committee-table td.exec-cell {
-      text-align: left;
+    .committee-box-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .org-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .org-subcard {
+      background: #fafbfc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .org-subcard:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+
+    .org-subcard.full-span {
+      grid-column: 1 / -1;
     }
 
     .committee-role {
       display: block;
-      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
-      font-size: 1.12rem;
-      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b47b2b;
+      margin-bottom: 6px;
     }
 
     .exec-list {
       list-style: none;
-      margin: 10px 0 0;
+      margin: 6px 0 0;
       padding: 0;
     }
 
     .exec-list li {
-      padding: 5px 0;
-      font-size: 0.98rem;
+      padding: 4px 0;
+      font-size: 0.95rem;
     }
 
-    @media (max-width: 700px) {
-      .committee-table,
-      .committee-table tbody,
-      .committee-table tr,
-      .committee-table td {
-        display: block;
-        width: 100%;
+    @media (max-width: 960px) {
+      .committees-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .patron-showcase {
+        padding: 22px 18px;
+      }
+
+      .patron-profile {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+      }
+
+      .org-subgrid {
+        grid-template-columns: 1fr;
+      }
+
+      .committee-box {
+        padding: 18px;
       }
     }
 
@@ -1865,92 +1918,87 @@
     <!-- Organizing Committees & Advisory Committee -->
     <section class="section section-alt" id="committee">
       <div class="wrap">
-        <h2 class="section-title">Organizing Committees</h2>
-
-        <div style="margin-top: 22px;">
-          <div class="committee-patron">
-            <img class="committee-patron-img" src="patron-saraswat.png" alt="Prof. B. P. Saraswat, Vice-Chancellor, University of Rajasthan" width="116" height="116">
-            <span class="committee-patron-role">Patron</span>
-            <span class="committee-patron-name">Prof. B. P. Saraswat</span>
-            <span class="committee-patron-affil">Vice-Chancellor<br>University of Rajasthan, Jaipur</span>
-          </div>
-
-          <div class="committee-table-wrap">
-            <table class="committee-table">
-              <tbody>
-                <tr>
-                  <td>
-                    <span class="committee-role">Conference Chair</span>
-                    <strong>Prof. Neelima Gupta</strong><br>
-                    Head, Department of Chemistry
-                  </td>
-                  <td>
-                    <span class="committee-role">Co-Chairperson</span>
-                    <strong>Prof. Asha Jain</strong> &nbsp;&nbsp; <strong>Prof. Rahul Joshi</strong> &nbsp;&nbsp; <strong>Prof. Jyoti Sharma</strong><br>
-                    <strong>Dr. R.K. Gunsaria</strong> &nbsp;&nbsp; <strong>Dr. Harshita Sachdeva</strong>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="committee-role">Convener</span>
-                    <strong>Dr. Ramhari Meena</strong>
-                  </td>
-                  <td>
-                    <span class="committee-role">Co Conveners</span>
-                    <strong>Dr. Ammilal Rao</strong>, <strong>Dr. Anjali Guleria</strong>, <strong>Dr. Kumud Tanwar</strong>,<br>
-                    <strong>Dr. PL Meena</strong>, <strong>Dr. Vijay Parewa</strong>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="committee-role">Coordinators</span>
-                    <strong>Dr. DK Mahawar</strong>, <strong>Dr. Mamta Ranka</strong>, <strong>Dr. Pragati Fageria</strong>,<br>
-                    <strong>Dr. Riya Sailani</strong>, <strong>Dr. Suchitra</strong>
-                  </td>
-                  <td>
-                    <span class="committee-role">Co Coordinators</span>
-                    <strong>Dr. Ajay Kumar Surela</strong>, <strong>Dr. Jaya Mathur</strong><br>
-                    <strong>Dr. Ritu Saharan</strong>, <strong>Dr. Tek Chand Sharma</strong>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="committee-role">Organizing Secretary</span>
-                    <strong>Dr. KK Jhankal</strong>, <strong>Dr. Swati Bugalia</strong><br>
-                    <strong>Org. Secy. &amp; Treasurer</strong> - Dr. Lalita Kumari
-                  </td>
-                  <td>
-                    <span class="committee-role">Joint Organizing Secretary</span>
-                    <strong>Dr. Anita Kumari</strong>, <strong>Dr. Deepika</strong>, <strong>Dr. Neha Jain</strong>,<br>
-                    <strong>Dr. Amit Sharma</strong>, <strong>Dr. Swati Meena</strong>
-                  </td>
-                </tr>
-                <tr>
-                  <td colspan="2" class="exec-cell">
-                    <span class="committee-role">Executive Committee Conveners</span>
-                    <ul class="exec-list">
-                      <li><strong>Certificate</strong> - Dr. Bhanupriya Mordhiya, Dr. Asha Verma, Dr. Asha Gurjar</li>
-                      <li><strong>Accommodation Committee</strong> - Dr. Savita Meena, Dr. Meenakshi, Dr. Amanpal Singh</li>
-                      <li><strong>Poster Session</strong> - Dr. Dinesh Kumar Jangid, Dr. Lokesh Baloat</li>
-                      <li><strong>Reception</strong> - Dr. Naveen Sharma, Dr. Jyoti Jain, Dr. Reena Sangwan</li>
-                      <li><strong>Publicity Media</strong> - Dr. Preeti Mishra, Dr. Manju Baghmar, Dr. Ankur</li>
-                      <li><strong>Technical Session Venue</strong> - Dr. Pradeep Muwal, Dr. Anoop Singh Meena</li>
-                      <li><strong>Catering</strong> - Dr. Vijay Beniwal, Dr. Manisha, Dr. Mamraj Singh</li>
-                    </ul>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="patron-showcase">
+          <span class="patron-heading">Patron</span>
+          <div class="patron-profile">
+            <img class="committee-patron-img" src="patron-saraswat.png" alt="Prof. B. P. Saraswat, Vice-Chancellor, University of Rajasthan" width="118" height="118">
+            <div>
+              <span class="committee-patron-name">Prof. B. P. Saraswat</span>
+              <span class="committee-patron-affil">Vice-Chancellor<br>University of Rajasthan, Jaipur</span>
+            </div>
           </div>
         </div>
 
-        <div class="panel-card" id="advisory-committee" style="margin-top: 24px;">
-          <h3>Advisory Committee</h3>
-          <ul class="plain-list">
-            <li><strong>International Advisory Committee:</strong> Forthcoming</li>
-            <li><strong>National Advisory Committee:</strong> Forthcoming</li>
-            <li><strong>Downloads &amp; Circulars:</strong> Brochure &amp; Abstract Template Coming Soon</li>
-          </ul>
+        <div class="committees-split">
+          <div class="committee-box">
+            <h2 class="committee-box-title">Organizing Committee</h2>
+            <div class="org-subgrid">
+              <div class="org-subcard">
+                <span class="committee-role">Conference Chair</span>
+                <strong>Prof. Neelima Gupta</strong><br>
+                Head, Department of Chemistry
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Co-Chairperson</span>
+                <strong>Prof. Asha Jain</strong>, <strong>Prof. Rahul Joshi</strong>, <strong>Prof. Jyoti Sharma</strong>, <strong>Dr. R.K. Gunsaria</strong>, <strong>Dr. Harshita Sachdeva</strong>
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Convener</span>
+                <strong>Dr. Ramhari Meena</strong>
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Co Conveners</span>
+                <strong>Dr. Ammilal Rao</strong>, <strong>Dr. Anjali Guleria</strong>, <strong>Dr. Kumud Tanwar</strong>, <strong>Dr. PL Meena</strong>, <strong>Dr. Vijay Parewa</strong>
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Coordinators</span>
+                <strong>Dr. DK Mahawar</strong>, <strong>Dr. Mamta Ranka</strong>, <strong>Dr. Pragati Fageria</strong>, <strong>Dr. Riya Sailani</strong>, <strong>Dr. Suchitra</strong>
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Co Coordinators</span>
+                <strong>Dr. Ajay Kumar Surela</strong>, <strong>Dr. Jaya Mathur</strong>, <strong>Dr. Ritu Saharan</strong>, <strong>Dr. Tek Chand Sharma</strong>
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Organizing Secretary</span>
+                <strong>Dr. KK Jhankal</strong>, <strong>Dr. Swati Bugalia</strong><br>
+                <strong>Org. Secy. &amp; Treasurer</strong> - Dr. Lalita Kumari
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Joint Organizing Secretary</span>
+                <strong>Dr. Anita Kumari</strong>, <strong>Dr. Deepika</strong>, <strong>Dr. Neha Jain</strong>, <strong>Dr. Amit Sharma</strong>, <strong>Dr. Swati Meena</strong>
+              </div>
+              <div class="org-subcard full-span">
+                <span class="committee-role">Executive Committee Conveners</span>
+                <ul class="exec-list">
+                  <li><strong>Certificate</strong> - Dr. Bhanupriya Mordhiya, Dr. Asha Verma, Dr. Asha Gurjar</li>
+                  <li><strong>Accommodation Committee</strong> - Dr. Savita Meena, Dr. Meenakshi, Dr. Amanpal Singh</li>
+                  <li><strong>Poster Session</strong> - Dr. Dinesh Kumar Jangid, Dr. Lokesh Baloat</li>
+                  <li><strong>Reception</strong> - Dr. Naveen Sharma, Dr. Jyoti Jain, Dr. Reena Sangwan</li>
+                  <li><strong>Publicity Media</strong> - Dr. Preeti Mishra, Dr. Manju Baghmar, Dr. Ankur</li>
+                  <li><strong>Technical Session Venue</strong> - Dr. Pradeep Muwal, Dr. Anoop Singh Meena</li>
+                  <li><strong>Catering</strong> - Dr. Vijay Beniwal, Dr. Manisha, Dr. Mamraj Singh</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="committee-box" id="advisory-committee">
+            <h2 class="committee-box-title">Advisory Committee</h2>
+            <div class="org-subgrid" style="grid-template-columns: 1fr;">
+              <div class="org-subcard">
+                <span class="committee-role">International Advisory Committee</span>
+                Forthcoming
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">National Advisory Committee</span>
+                Forthcoming
+              </div>
+              <div class="org-subcard">
+                <span class="committee-role">Downloads &amp; Circulars</span>
+                Brochure &amp; Abstract Template Coming Soon
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
