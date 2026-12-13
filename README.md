@@ -34,8 +34,8 @@ Made with ❤️ by CCT  Students.
 | [Aaditya Kumawat](https://github.com/AADITYAKUMAWAT) &  [Maitri](https://www.linkedin.com/in/maitri-srivastava-53896a439/) ([GitHub](https://github.com/maitrz)) | Content curation, Information management and Validation |
 
 For conference support and inquiries:
-- **Dr. Ramhari Meena** — `+91 94622 30068` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
-- **Dr. Krishna Kumar Jhankal** — `+91 96028 04067` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
+- **Dr. Ramhari Meena** — `+91 94622 30068` · [cube.fcasi.uor@gmail.com](mailto:cube.fcasi.uor@gmail.com)
+- **Dr. Krishna Kumar Jhankal** — `+91 96028 04067` · [cube.fcasi.uor@gmail.com](mailto:cube.fcasi.uor@gmail.com)
 
 ## Would like to contribute?
 
