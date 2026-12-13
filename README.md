@@ -9,7 +9,7 @@ International Conference on Chemistry Unified with Biosciences and Emerging AI (
 - **Dates:** 2-3 January 2027
 - **Venue:** Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur, India
 - **Registration:** [Online Registration Form](https://forms.gle/2HiNt3iZqpbJ8Uuy5)
-- **Support Email:** [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
+- **Support Email:** [cube.fcasi.uor@gmail.com](mailto:cube.fcasi.uor@gmail.com)
 
 ## Open source contributions
 
