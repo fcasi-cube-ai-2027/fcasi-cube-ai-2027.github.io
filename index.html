@@ -112,31 +112,30 @@
       color: var(--ink);
     }
 
-    /* Top Institutional Bar */
+    /* Top Countdown Bar */
     .institution-bar {
-      background: var(--accent);
-      color: #e2e8f0;
-      font-size: 0.82rem;
-      padding: 8px max(5vw, 24px);
-      letter-spacing: 0.02em;
+      background: #f59e0b;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px max(5vw, 16px);
+      text-align: center;
     }
 
     .institution-bar-inner {
       max-width: 1080px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .institution-bar a {
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .institution-bar a:hover {
+      color: #111827;
       text-decoration: underline;
+      font-weight: 700;
     }
 
     /* Header & Navigation */
@@ -309,73 +308,155 @@
 
     /* Hero / Title Section */
     .hero {
-      background: var(--bg-alt);
-      border-bottom: 1px solid var(--border);
-      padding: 52px max(5vw, 24px) 56px;
+      background-color: #0e2c48;
+      background-image:
+        radial-gradient(ellipse at 80% 30%, rgba(30, 112, 134, 0.42) 0%, transparent 55%),
+        linear-gradient(135deg, #0b2239 0%, #103b52 100%);
+      color: #ffffff;
+      border-bottom: 1px solid #0b1d2e;
+      padding: 58px max(5vw, 24px) 62px;
+      position: relative;
+      overflow: hidden;
     }
 
     .hero-inner {
       max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 44px;
-      align-items: start;
-    }
-
-    .hero-emblem-row {
-      display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
     }
 
-    .hero-emblem {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .eyebrow {
-      font-size: 0.77rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--subtle);
-      display: block;
-      margin-bottom: 8px;
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 600;
-      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-      line-height: 1.18;
-      margin: 0 0 16px;
-      color: var(--accent);
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      margin: 0 0 18px;
+      color: #ffffff;
     }
 
     .hero-desc {
-      font-size: 1.02rem;
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 0 20px;
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      max-width: 580px;
+      margin: 0 0 22px;
+      line-height: 1.65;
     }
 
     .hero-meta-line {
-      font-size: 0.9rem;
-      color: var(--ink);
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 26px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .btn-gold {
+      background: #f5b935;
+      color: #111827;
+      border-color: #f5b935;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: #f7c75b;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 12px 24px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .countdown-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .countdown-cell {
+      background: rgba(11, 34, 57, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .countdown-unit {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .countdown-meta {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      line-height: 1.7;
     }
 
     .btn {
@@ -1292,7 +1373,7 @@
 
     .committees-split {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1fr;
       gap: 24px;
       align-items: start;
     }
@@ -1579,8 +1660,8 @@
 <body>
   <div class="institution-bar">
     <div class="institution-bar-inner">
-      <span>Centre of Advanced Studies · Department of Chemistry · University of Rajasthan, Jaipur</span>
-      <span>2-3 January 2027</span>
+      <span>&#128338; Abstract Submission closes on 28 December 2026: only <span id="top-days-left">15 days</span> left.</span>
+      <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register now</a>
     </div>
   </div>
 
@@ -1630,9 +1711,9 @@
       <div class="notice-strip-inner">
         <div>
           <span class="notice-tag">Announcement</span>
-          FCASI-CUBE AI 2027 will be held on <strong>2-3 January 2027</strong> at the Department of Chemistry, University of Rajasthan, Jaipur.
+          Two days of lectures, oral &amp; poster presentations, open discussion for researchers whose work spans chemistry, materials, biology and computation. Join us in Jaipur or online.
         </div>
-        <div><a href="#support" style="color: #ffffff; font-weight: 600;">Support &amp; Inquiries &rarr;</a></div>
+        <div style="font-weight: 600; white-space: nowrap;">2-3 January 2027</div>
       </div>
     </div>
 
@@ -1640,40 +1721,40 @@
     <section class="hero">
       <div class="hero-inner">
         <div>
-          <div class="hero-emblem-row">
-            <img class="hero-emblem" src="rajasthan-university-logo.png" alt="University of Rajasthan Emblem" width="64" height="64">
-            <div>
-              <span class="eyebrow" style="margin-bottom: 4px;">FCASI Series · International Academic Conference</span>
-              <div style="font-size: 0.92rem; color: var(--muted); font-weight: 600;">Centre of Advanced Studies, Department of Chemistry · University of Rajasthan</div>
-            </div>
-          </div>
-          <h1>FCASI - Chemistry Unified with Biosciences and Emerging AI</h1>
+          <span class="hero-pill">&#127760; International conference · Hybrid mode</span>
+          <h1>Chemistry <span style="color: #7dd3c8;">unified</span> with biosciences and emerging AI</h1>
           <p class="hero-desc">
-            <strong>Frontiers at the Chemistry-Allied Sciences Interface</strong> - an international academic symposium bringing together scientists, academicians, researchers, and scholars to advance interdisciplinary research across chemistry, biosciences, materials science, and artificial intelligence.
+            Two days of lectures, posters and open discussion for researchers whose work spans chemistry, biology and computation. Join us in Jaipur or online.
           </p>
           <div class="hero-meta-line">
-            <strong>Dates:</strong> 2-3 January 2027 &nbsp;|&nbsp;
-            <strong>Venue:</strong> University of Rajasthan, Jaipur, India
+            <span>&#128197; 2-3 January 2027</span>
+            <span>&#128205; Vigyan Bhawan, University of Rajasthan, Jaipur</span>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register Online</a>
-            <a class="btn btn-secondary" href="#themes">Scientific Tracks</a>
-            <a class="btn btn-secondary" href="#dates">Important Dates</a>
+            <a class="btn btn-gold" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register and submit abstract &rarr;</a>
+            <a class="btn btn-ghost" href="#themes">See the tracks</a>
           </div>
         </div>
 
-        <aside class="summary-box" aria-label="Conference registration">
-          <h2>Registration</h2>
-          <ul class="fact-list">
-            <li>
-              <span class="fact-label">Conference Dates</span>
-              <span class="fact-val">2-3 January 2027</span>
-            </li>
-          </ul>
-          <div class="qr-wrap">
-            <img class="qr-img" src="registration-qr.jpg" alt="QR Code for FCASI-CUBE AI 2027 Registration" width="168" height="168">
-            <p class="qr-caption">Scan QR code or use the link below to register</p>
-            <a class="btn btn-primary" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer" style="width: 100%; text-align: center;">Registration Form &rarr;</a>
+        <aside class="countdown-box" aria-label="Abstract submission countdown">
+          <span class="countdown-label">Abstract Submission Closes In</span>
+          <div class="countdown-grid">
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-days">15</span>
+              <span class="countdown-unit">Days</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-hours">07</span>
+              <span class="countdown-unit">Hours</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-mins">51</span>
+              <span class="countdown-unit">Minutes</span>
+            </div>
+          </div>
+          <div class="countdown-meta">
+            <div>&#9873; Deadline: 28 December 2026</div>
+            <div>&#128197; Conference opens in <span id="conf-days-left">20</span> days, on 2 January 2027</div>
           </div>
         </aside>
       </div>
@@ -1870,6 +1951,11 @@
               <li><strong>PG / UG Students:</strong> ₹ 750/-</li>
               <li><strong>Note:</strong> Presenting authors must be registered to appear in the scientific programme and abstract book.</li>
             </ul>
+            <div class="qr-wrap">
+              <img class="qr-img" src="registration-qr.jpg" alt="QR Code for FCASI-CUBE AI 2027 Registration" width="148" height="148" style="width: 148px; height: 148px;">
+              <p class="qr-caption">Scan QR code or click below to register</p>
+              <a class="btn btn-primary" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer" style="width: 100%; text-align: center;">Registration Form &rarr;</a>
+            </div>
           </div>
 
           <div class="panel-card" id="abstracts">
@@ -1940,7 +2026,11 @@
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Co-Chairperson</span>
-                <strong>Prof. Asha Jain</strong>, <strong>Prof. Rahul Joshi</strong>, <strong>Prof. Jyoti Sharma</strong>, <strong>Dr. R.K. Gunsaria</strong>, <strong>Dr. Harshita Sachdeva</strong>
+                <strong>Prof. Asha Jain</strong><br>
+                <strong>Prof. Rahul Joshi</strong><br>
+                <strong>Prof. Jyoti Sharma</strong><br>
+                <strong>Dr. R.K. Gunsaria</strong><br>
+                <strong>Dr. Harshita Sachdeva</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Convener</span>
@@ -1948,24 +2038,40 @@
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Co Conveners</span>
-                <strong>Dr. Ammilal Rao</strong>, <strong>Dr. Anjali Guleria</strong>, <strong>Dr. Kumud Tanwar</strong>, <strong>Dr. PL Meena</strong>, <strong>Dr. Vijay Parewa</strong>
+                <strong>Dr. Ammilal Rao</strong><br>
+                <strong>Dr. Anjali Guleria</strong><br>
+                <strong>Dr. Kumud Tanwar</strong><br>
+                <strong>Dr. PL Meena</strong><br>
+                <strong>Dr. Vijay Parewa</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Coordinators</span>
-                <strong>Dr. DK Mahawar</strong>, <strong>Dr. Mamta Ranka</strong>, <strong>Dr. Pragati Fageria</strong>, <strong>Dr. Riya Sailani</strong>, <strong>Dr. Suchitra</strong>
+                <strong>Dr. DK Mahawar</strong><br>
+                <strong>Dr. Mamta Ranka</strong><br>
+                <strong>Dr. Pragati Fageria</strong><br>
+                <strong>Dr. Riya Sailani</strong><br>
+                <strong>Dr. Suchitra</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Co Coordinators</span>
-                <strong>Dr. Ajay Kumar Surela</strong>, <strong>Dr. Jaya Mathur</strong>, <strong>Dr. Ritu Saharan</strong>, <strong>Dr. Tek Chand Sharma</strong>
+                <strong>Dr. Ajay Kumar Surela</strong><br>
+                <strong>Dr. Jaya Mathur</strong><br>
+                <strong>Dr. Ritu Saharan</strong><br>
+                <strong>Dr. Tek Chand Sharma</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Organizing Secretary</span>
-                <strong>Dr. KK Jhankal</strong>, <strong>Dr. Swati Bugalia</strong><br>
-                <strong>Org. Secy. &amp; Treasurer</strong> - Dr. Lalita Kumari
+                <strong>Dr. KK Jhankal</strong><br>
+                <strong>Dr. Swati Bugalia</strong><br>
+                <strong>Org. Secy. &amp; Treasurer:</strong> Dr. Lalita Kumari
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Joint Organizing Secretary</span>
-                <strong>Dr. Anita Kumari</strong>, <strong>Dr. Deepika</strong>, <strong>Dr. Neha Jain</strong>, <strong>Dr. Amit Sharma</strong>, <strong>Dr. Swati Meena</strong>
+                <strong>Dr. Anita Kumari</strong><br>
+                <strong>Dr. Deepika</strong><br>
+                <strong>Dr. Neha Jain</strong><br>
+                <strong>Dr. Amit Sharma</strong><br>
+                <strong>Dr. Swati Meena</strong>
               </div>
               <div class="org-subcard full-span">
                 <span class="committee-role">Executive Committee Conveners</span>
@@ -2537,6 +2643,41 @@
         renderCarousel(0, false);
         resetCcTimer();
       }
+
+      /* Daily & Live Abstract Submission Countdown */
+      var deadline = new Date('2026-12-28T23:59:59+05:30').getTime();
+      var confStart = new Date('2027-01-02T09:00:00+05:30').getTime();
+      var topDaysEl = document.getElementById('top-days-left');
+      var cdDaysEl = document.getElementById('cd-days');
+      var cdHoursEl = document.getElementById('cd-hours');
+      var cdMinsEl = document.getElementById('cd-mins');
+      var confDaysEl = document.getElementById('conf-days-left');
+
+      function pad2(v) {
+        return v < 10 ? '0' + v : String(v);
+      }
+
+      function updateCountdowns() {
+        var now = Date.now();
+        var diff = Math.max(0, deadline - now);
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+
+        if (cdDaysEl) cdDaysEl.textContent = pad2(d);
+        if (cdHoursEl) cdHoursEl.textContent = pad2(h);
+        if (cdMinsEl) cdMinsEl.textContent = pad2(m);
+        if (topDaysEl) {
+          topDaysEl.textContent = d === 0 ? 'today' : d + (d === 1 ? ' day' : ' days');
+        }
+
+        var confDiff = Math.max(0, confStart - now);
+        var confDays = Math.ceil(confDiff / 86400000);
+        if (confDaysEl) confDaysEl.textContent = String(confDays);
+      }
+
+      updateCountdowns();
+      setInterval(updateCountdowns, 30000);
     })();
   </script>
 </body>
