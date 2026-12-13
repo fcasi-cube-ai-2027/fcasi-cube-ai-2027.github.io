@@ -54,7 +54,7 @@
     "organizer": {
       "@type": "Organization",
       "name": "Centre of Advanced Studies, Department of Chemistry, University of Rajasthan",
-      "email": "fcasicube.uor@gmail.com",
+      "email": "cube.fcasi.uor@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Jaipur",
@@ -114,22 +114,31 @@
 
     /* Top Countdown Bar */
     .institution-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
       background: #f59e0b;
       color: #111827;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 9px max(5vw, 16px);
-      text-align: center;
+      padding: 8px max(5vw, 16px);
+      border-bottom: 1px solid #d97706;
     }
 
     .institution-bar-inner {
       max-width: 1080px;
       margin: 0 auto;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      gap: 12px;
+      position: relative;
+    }
+
+    .institution-bar-text {
+      flex: 1;
+      text-align: left;
+      line-height: 1.4;
     }
 
     .institution-bar a {
@@ -140,9 +149,6 @@
 
     /* Header & Navigation */
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
       background: #ffffff;
       border-bottom: 1px solid var(--border);
       padding: 12px max(5vw, 24px);
@@ -234,7 +240,7 @@
       z-index: 200;
     }
 
-    .site-header.nav-open .main-nav {
+    .institution-bar.nav-open .main-nav {
       display: flex;
     }
 
@@ -732,6 +738,147 @@
 
     .theme-list li {
       margin-bottom: 4px;
+    }
+
+    /* Seven Domains & Fourteen Topic Areas */
+    .tracks-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+
+    .tracks-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-bottom: 10px;
+    }
+
+    .tracks-header .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+      margin-bottom: 12px;
+    }
+
+    .tracks-header .lead {
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .domains-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      align-items: start;
+      margin: 0 auto 42px;
+      max-width: 980px;
+    }
+
+    .domains-row::before {
+      content: "";
+      position: absolute;
+      top: 29px;
+      left: 7%;
+      right: 7%;
+      border-top: 2px dotted #cbd5e1;
+      z-index: 0;
+    }
+
+    .domain-item {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .domain-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    .domain-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .topics-14-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .topic-pill-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .topic-pill-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .topic-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .topic-pill-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 820px) {
+      .domains-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px 10px;
+      }
+
+      .domains-row::before {
+        display: none;
+      }
+
+      .topics-14-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .domains-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     /* Formal Academic Table */
@@ -1658,24 +1805,11 @@
   </style>
 </head>
 <body>
-  <div class="institution-bar">
+  <div class="institution-bar" id="top-bar">
     <div class="institution-bar-inner">
-      <span>&#128338; Abstract Submission closes on 28 December 2026: only <span id="top-days-left">15 days</span> left.</span>
-      <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register now</a>
-    </div>
-  </div>
-
-  <header class="site-header" id="top">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="FCASI-CUBE AI 2027 Home">
-        <img class="brand-mark" src="rajasthan-university-logo.png" alt="University of Rajasthan Logo" width="42" height="42">
-        <span>
-          <span class="brand-title">FCASI-CUBE AI 2027</span>
-          <span class="brand-sub">2-3 January 2027 · Jaipur</span>
-        </span>
-        <img class="header-logo-right" src="fcasi-cube-ai-logo.jpg" alt="FCASI CUBE AI Logo" width="44" height="44">
-      </a>
-
+      <div class="institution-bar-text">
+        &#128338; Abstract Submission closes on 28 December 2026: only <span id="top-days-left">15 days</span> left. <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register now</a>
+      </div>
       <div class="header-right">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
           ☰ Menu
@@ -1696,6 +1830,19 @@
         </nav>
       </div>
     </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="FCASI-CUBE AI 2027 Home">
+        <img class="brand-mark" src="rajasthan-university-logo.png" alt="University of Rajasthan Logo" width="42" height="42">
+        <span>
+          <span class="brand-title">FCASI-CUBE AI 2027</span>
+          <span class="brand-sub">2-3 January 2027 · Jaipur</span>
+        </span>
+        <img class="header-logo-right" src="fcasi-cube-ai-logo.jpg" alt="FCASI CUBE AI Logo" width="44" height="44">
+      </a>
+    </div>
   </header>
 
   <main>
@@ -1706,23 +1853,12 @@
       </div>
     </section>
 
-    <!-- Announcement Strip -->
-    <div class="notice-strip" role="region" aria-label="Conference announcement">
-      <div class="notice-strip-inner">
-        <div>
-          <span class="notice-tag">Announcement</span>
-          Two days of lectures, oral &amp; poster presentations, open discussion for researchers whose work spans chemistry, materials, biology and computation. Join us in Jaipur or online.
-        </div>
-        <div style="font-weight: 600; white-space: nowrap;">2-3 January 2027</div>
-      </div>
-    </div>
-
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-inner">
         <div>
           <span class="hero-pill">&#127760; International conference · Hybrid mode</span>
-          <h1>Chemistry <span style="color: #7dd3c8;">unified</span> with biosciences and emerging AI</h1>
+          <h1>Chemistry <span style="color: #7dd3c8;">unified</span> with Biosciences and Emerging AI</h1>
           <p class="hero-desc">
             Two days of lectures, posters and open discussion for researchers whose work spans chemistry, biology and computation. Join us in Jaipur or online.
           </p>
@@ -1813,90 +1949,160 @@
       </div>
     </section>
 
-    <!-- Scientific Themes -->
+    <!-- Scientific Themes (Seven Domains, Fourteen Topic Areas) -->
     <section class="section section-alt" id="themes">
       <div class="wrap">
-        <h2 class="section-title">Conference Themes &amp; Thrust Areas</h2>
-        <p class="lead">
-          The technical programme covers foundational and interdisciplinary research connecting chemical sciences with biosciences and emerging computational intelligence.
-        </p>
+        <div class="tracks-header">
+          <span class="tracks-eyebrow">Scientific Tracks</span>
+          <h2 class="section-title">Seven domains, fourteen topic areas</h2>
+          <p class="lead">
+            Submit work from a single discipline or from the boundary between two. AI-driven methods are welcome in every track.
+          </p>
+        </div>
 
-        <div class="themes-grid">
-          <article class="theme-item">
-            <h3>Chemical Sciences &amp; Molecular Synthesis</h3>
-            <ul class="theme-list">
-              <li>Organic, Synthetic and Medicinal Chemistry</li>
-              <li>Inorganic, Coordination and Supramolecular Chemistry</li>
-              <li>Catalysis and Advanced Synthetic Methodologies</li>
-              <li>Physical and Theoretical Chemistry</li>
-              <li>Analytical Chemistry and Instrumentation</li>
-              <li>Spectroscopy and Separation Science</li>
-            </ul>
-          </article>
+        <div class="domains-row" aria-label="Seven scientific domains">
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #1d4ed8;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M10.2 10.2L7.5 7.5M13.8 10.2L16.5 7.5M12 14.5V17"/></svg>
+            </div>
+            <span class="domain-label">Molecules</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #d97706;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 19 7 19 15 12 19 5 15 5 7"/><path d="M12 3v16M5 7l7 4 7-4"/></svg>
+            </div>
+            <span class="domain-label">Materials</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #16a34a;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <span class="domain-label">Energy</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #6d28d9;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9M9 7h6M9 17h6"/></svg>
+            </div>
+            <span class="domain-label">Health</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #0284c7;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V4h6v17H3z"/></svg>
+            </div>
+            <span class="domain-label">Industry</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #15803d;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-7 0-12 5-12 12 7 0 12-5 12-12z"/><path d="M7 17l5-5"/></svg>
+            </div>
+            <span class="domain-label">Natural products</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-circle" style="background: #0f766e;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M15 12l3-6"/></svg>
+            </div>
+            <span class="domain-label">Ayurveda</span>
+          </div>
+        </div>
 
-          <article class="theme-item">
-            <h3>Biosciences, Chemical Biology &amp; Health</h3>
-            <ul class="theme-list">
-              <li>Biochemistry and Molecular Biology</li>
-              <li>Chemical Biology and Biomolecular Interactions</li>
-              <li>Biotechnology and Bio-inorganic Systems</li>
-              <li>Drug Discovery and Pharmaceutical Research</li>
-              <li>Natural Products and Phytochemistry</li>
-              <li>Nutraceuticals, Functional Foods and Food Chemistry</li>
-              <li>Biomedical Applications and Translational Health Research</li>
-            </ul>
-          </article>
+        <div class="topics-14-grid">
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #1d4ed8;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3"/></svg>
+            </div>
+            <span class="topic-pill-title">Organic, Synthetic &amp; Medicinal Chemistry</span>
+          </div>
 
-          <article class="theme-item">
-            <h3>Emerging AI &amp; Computational Chemistry</h3>
-            <ul class="theme-list">
-              <li>Artificial Intelligence and Machine Learning in Chemistry</li>
-              <li>Computational and Theoretical Chemistry</li>
-              <li>Cheminformatics and Molecular Modelling</li>
-              <li>QSAR and Predictive Molecular Design</li>
-              <li>Quantum Chemical Modelling and Simulation</li>
-              <li>AI-Driven Drug Discovery and Data-Driven Chemical Research</li>
-            </ul>
-          </article>
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #6d28d9;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9"/></svg>
+            </div>
+            <span class="topic-pill-title">Biochemistry, Chemical &amp; Molecular Biology</span>
+          </div>
 
-          <article class="theme-item">
-            <h3>Green Chemistry &amp; Environmental Sustainability</h3>
-            <ul class="theme-list">
-              <li>Green Chemistry and Environmentally Benign Synthesis</li>
-              <li>Sustainable Catalysis and Green Reaction Processes</li>
-              <li>Renewable Energy and Sustainable Technologies</li>
-              <li>Environmental Chemistry and Pollution Control</li>
-              <li>Waste Valorization and Resource Recovery</li>
-              <li>Sustainable Industrial Processes and Circular Economy</li>
-            </ul>
-          </article>
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #1d4ed8;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="7" r="1.5"/><circle cx="18" cy="7" r="1.5"/><path d="M10 10.5L7.2 8M14 10.5L16.8 8M12 14.5V19"/></svg>
+            </div>
+            <span class="topic-pill-title">Inorganic, Coordination &amp; Supramolecular Chemistry</span>
+          </div>
 
-          <article class="theme-item">
-            <h3>Advanced Materials, Polymers, Nanoscience &amp; Energy</h3>
-            <ul class="theme-list">
-              <li>Materials Science and Advanced Functional Materials</li>
-              <li>Polymer Science and Composite Materials</li>
-              <li>Nanoscience and Nanotechnology</li>
-              <li>Smart Materials and Supramolecular Materials</li>
-              <li>Energy Storage and Conversion Materials</li>
-              <li>Nanomaterials for Biomedical and Environmental Applications</li>
-              <li>Materials Synthesis, Characterization and Applications</li>
-            </ul>
-          </article>
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #6d28d9;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 9.5l5 5"/></svg>
+            </div>
+            <span class="topic-pill-title">Biotechnology, Drug Discovery &amp; Health Interfaces</span>
+          </div>
 
-          <article class="theme-item">
-            <h3>Industrial Applications, Innovation &amp; Academic-Industry Exchange</h3>
-            <ul class="theme-list">
-              <li>Industrial Chemistry and Chemical Process Engineering</li>
-              <li>Process Development, Optimization and Scale-up</li>
-              <li>Chemical Technology and Industrial Applications</li>
-              <li>Industry-Academia Research Collaboration</li>
-              <li>Innovation and Technology Transfer</li>
-              <li>Plenary and Invited Lectures</li>
-              <li>Young Scientist Presentations</li>
-              <li>Poster Presentation Sessions</li>
-            </ul>
-          </article>
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #1d4ed8;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            </div>
+            <span class="topic-pill-title">Physical &amp; Analytical Chemistry</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #15803d;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-7 0-12 5-12 12 7 0 12-5 12-12z"/><path d="M7 17l5-5"/></svg>
+            </div>
+            <span class="topic-pill-title">Natural Products &amp; Phytochemistry</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #6d28d9;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+            </div>
+            <span class="topic-pill-title">Computational &amp; AI-Driven Chemistry</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #0f766e;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M15 12l3-6"/></svg>
+            </div>
+            <span class="topic-pill-title">Nutraceuticals, Functional Foods &amp; Food Chemistry</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #d97706;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 18 6.5 18 13.5 12 17 6 13.5 6 6.5"/></svg>
+            </div>
+            <span class="topic-pill-title">Materials, Polymers, Nanoscience &amp; Energy</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #0284c7;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V4h6v17H3z"/></svg>
+            </div>
+            <span class="topic-pill-title">Industrial Chemistry &amp; Process Scale-up</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #16a34a;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c4-4 6-8 6-12a6 6 0 0 0-12 0c0 4 2 8 6 12z"/></svg>
+            </div>
+            <span class="topic-pill-title">Green Chemistry &amp; Environmental Sustainability</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #16a34a;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14.5-4.6M20 12a8 8 0 0 1-14.5 4.6"/><path d="M19 3v5h-5M5 21v-5h5"/></svg>
+            </div>
+            <span class="topic-pill-title">Sustainable Chemical Processes &amp; Catalysis</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #1d4ed8;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+            <span class="topic-pill-title">Spectroscopy &amp; Separation Science</span>
+          </div>
+
+          <div class="topic-pill-card">
+            <div class="topic-badge" style="background: #16a34a;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <span class="topic-pill-title">Carbon Capture, Conversion &amp; Energy Storage</span>
+          </div>
         </div>
       </div>
     </section>
@@ -2328,7 +2534,7 @@
               <li>
                 <strong>Dr. Ramhari Meena</strong><br>
                 Contact: <a href="tel:+919462230068">+91 94622 30068</a><br>
-                Email: <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a>
+                Email: <a href="mailto:cube.fcasi.uor@gmail.com">cube.fcasi.uor@gmail.com</a>
               </li>
             </ul>
           </div>
@@ -2337,7 +2543,7 @@
               <li>
                 <strong>Dr. Krishna Kumar Jhankal</strong><br>
                 Contact: <a href="tel:+919602804067">+91 96028 04067</a><br>
-                Email: <a href="mailto:fcasicube.uor@gmail.com">fcasicube.uor@gmail.com</a>
+                Email: <a href="mailto:cube.fcasi.uor@gmail.com">cube.fcasi.uor@gmail.com</a>
               </li>
             </ul>
           </div>
@@ -2382,7 +2588,7 @@
         · Department of Chemistry<br>
         · University of Rajasthan, Jaipur, India<br>
         <span style="display: inline-block; margin-top: 8px;">2-3 January 2027 &nbsp;|&nbsp; <a href="#support" style="color: #ffffff;">Support &amp; Contacts</a></span><br>
-        <span style="display: inline-block; margin-top: 6px; font-size: 0.82rem; color: #94a3b8;">&copy; 2027 FCASI-CUBE AI 2027 · Department of Chemistry, University of Rajasthan, Jaipur. All rights reserved.</span>
+        <span style="display: inline-block; margin-top: 6px; font-size: 0.82rem; color: #94a3b8;">&copy; 2026 Centre of Advanced Studies, Department of Chemistry, University of Rajasthan. All rights reserved.</span>
         <nav class="footer-links" aria-label="Footer navigation" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; flex-wrap: wrap; gap: 10px 18px;">
             <a href="#top">Top</a>
@@ -2424,7 +2630,7 @@
 
   <script>
     (function () {
-      var header = document.querySelector('.site-header');
+      var header = document.getElementById('top-bar');
       var toggle = document.querySelector('.nav-toggle');
       var navLinks = document.querySelectorAll('.main-nav a');
 
