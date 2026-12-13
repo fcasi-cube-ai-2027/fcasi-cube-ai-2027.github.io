@@ -861,23 +861,37 @@
     }
 
     @media (max-width: 820px) {
-      .domains-row {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px 10px;
-      }
-
-      .domains-row::before {
-        display: none;
-      }
-
       .topics-14-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .domains-row {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin-bottom: 28px;
+      }
+
+      .domains-row::before {
+        top: 18px;
+      }
+
+      .domain-circle {
+        width: 36px;
+        height: 36px;
+        border-width: 2px;
+      }
+
+      .domain-circle svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .domain-label {
+        font-size: 0.54rem;
+        letter-spacing: 0.02em;
+        line-height: 1.15;
       }
     }
 
@@ -1805,8 +1819,8 @@
   </style>
 </head>
 <body>
-  <div class="institution-bar" id="top-bar">
-    <div class="institution-bar-inner">
+  <div class="institution-bar" id="top">
+    <div class="institution-bar-inner" id="top-bar">
       <div class="institution-bar-text">
         &#128338; Abstract Submission closes on 28 December 2026: only <span id="top-days-left">15 days</span> left. <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register now</a>
       </div>
@@ -1832,24 +1846,11 @@
     </div>
   </div>
 
-  <header class="site-header" id="top">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="FCASI-CUBE AI 2027 Home">
-        <img class="brand-mark" src="rajasthan-university-logo.png" alt="University of Rajasthan Logo" width="42" height="42">
-        <span>
-          <span class="brand-title">FCASI-CUBE AI 2027</span>
-          <span class="brand-sub">2-3 January 2027 · Jaipur</span>
-        </span>
-        <img class="header-logo-right" src="fcasi-cube-ai-logo.jpg" alt="FCASI CUBE AI Logo" width="44" height="44">
-      </a>
-    </div>
-  </header>
-
   <main>
     <!-- Official Conference Banner -->
     <section class="conference-banner" aria-label="FCASI-CUBE AI 2027 Official Banner">
       <div class="conference-banner-inner">
-        <img class="conference-banner-img" src="fcasi-banner.jpg" alt="FCASI-CUBE AI 2027 (Hybrid Mode): International Conference on Chemistry Unified with Biosciences and Emerging AI, 2-3 January 2027">
+        <img class="conference-banner-img" src="fcasi-banner.png" alt="FCASI - CUBE AI 2027: Chemistry unified with Biosciences and Emerging AI, 2-3 January 2027, University of Rajasthan, Jaipur">
       </div>
     </section>
 
@@ -1916,14 +1917,17 @@
 
     <!-- Invitation & About -->
     <section class="section" id="about">
-      <div class="wrap grid-2">
+      <div class="wrap grid-2" style="align-items: center;">
         <div>
           <h2 class="section-title">About FCASI-CUBE AI 2027</h2>
-          <p class="lead">
-            The Organizing Committee at the <strong>Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur</strong> warmly invites academicians, scientists, postdoctoral fellows, research scholars, and students to participate in <strong>FCASI-CUBE AI 2027</strong>.
+          <p style="color: var(--muted); margin: 0 0 16px;">
+            Chemistry’s most challenging contemporary questions increasingly lie at the intersection of biology, materials science, data science and computational technologies. FCASI-CUBE AI 2027, the latest edition of the FCASI conference series, seeks to bring together experts and researchers from these interconnected disciplines to explore emerging advances in materials, sustainable energy, catalysis, chemical biology and drug discovery.
+          </p>
+          <p style="color: var(--muted); margin: 0 0 16px;">
+            Oral and poster presentations highlighting frontiers at the interface of chemistry, biosciences, materials science and emerging artificial intelligence will provide young researchers and research scholars with valuable opportunities to showcase their work and seek expert advice.
           </p>
           <p style="color: var(--muted); margin: 0 0 20px;">
-            As part of the FCASI Series, the conference provides a scholarly platform for plenary lectures, keynote addresses, invited talks, oral presentations, and poster sessions addressing frontiers at the interface of chemistry, biosciences, materials science, and emerging artificial intelligence.
+            Expert lectures and interactive sessions will give early-career researchers a forum for scholarly exchange and collaboration, in support of the national goal of Viksit Bharat @2047.
           </p>
           <div class="notice-box">
             <strong>In Association with:</strong>
@@ -1936,15 +1940,8 @@
           </div>
         </div>
 
-        <aside class="panel-card" id="organizer">
-          <h3>Organizing Institution</h3>
-          <ul class="plain-list">
-            <li><strong>Centre of Advanced Studies</strong></li>
-            <li>Department of Chemistry</li>
-            <li>University of Rajasthan, Jaipur, Rajasthan, India</li>
-            <li>Dates: <strong>2-3 January 2027</strong></li>
-            <li>Registration: <a href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Online Registration Form</a></li>
-          </ul>
+        <aside class="panel-card" id="organizer" style="padding: 18px; text-align: center;">
+          <img src="cube-ai-diagram.jpg" alt="CUBE AI: Chemistry, Biosciences, and Emerging AI intersection" style="width: 100%; height: auto; display: block; border-radius: 6px;">
         </aside>
       </div>
     </section>
@@ -2630,7 +2627,7 @@
 
   <script>
     (function () {
-      var header = document.getElementById('top-bar');
+      var header = document.getElementById('top');
       var toggle = document.querySelector('.nav-toggle');
       var navLinks = document.querySelectorAll('.main-nav a');
 
