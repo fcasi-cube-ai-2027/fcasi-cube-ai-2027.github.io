@@ -9,7 +9,7 @@ International Conference on Chemistry Unified with Biosciences and Emerging AI (
 - **Dates:** 2-3 January 2027
 - **Venue:** Centre of Advanced Studies, Department of Chemistry, University of Rajasthan, Jaipur, India
 - **Registration:** [Online Registration Form](https://forms.gle/2HiNt3iZqpbJ8Uuy5)
-- **Support Email:** [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
+- **Support Email:** [cube.fcasi.uor@gmail.com](mailto:cube.fcasi.uor@gmail.com)
 
 ## Open source contributions
 
@@ -23,7 +23,7 @@ Live website: [fcasi-cube-ai-2027.github.io](https://fcasi-cube-ai-2027.github.i
 
 ## Credits
 
-Made with ❤️ by CCT Alumni and Students.
+Made with ❤️ by CCT  Students.
 
 <img src="cct-students-logo.svg" alt="CCT Alumni and Students Logo" width="160">
 
@@ -34,8 +34,8 @@ Made with ❤️ by CCT Alumni and Students.
 | [Aaditya Kumawat](https://github.com/AADITYAKUMAWAT) &  [Maitri](https://www.linkedin.com/in/maitri-srivastava-53896a439/) ([GitHub](https://github.com/maitrz)) | Content curation, Information management and Validation |
 
 For conference support and inquiries:
-- **Dr. Ramhari Meena** — `+91 94622 30068` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
-- **Dr. Krishna Kumar Jhankal** — `+91 96028 04067` · [fcasicube.uor@gmail.com](mailto:fcasicube.uor@gmail.com)
+- **Dr. Ramhari Meena** — `+91 94622 30068` · [cube.fcasi.uor@gmail.com](mailto:cube.fcasi.uor@gmail.com)
+- **Dr. Krishna Kumar Jhankal** — `+91 96028 04067` · [cube.fcasi.uor@gmail.com](mailto:cube.fcasi.uor@gmail.com)
 
 ## Would like to contribute?
 
