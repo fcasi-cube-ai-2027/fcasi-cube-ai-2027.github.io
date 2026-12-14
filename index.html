@@ -1567,10 +1567,10 @@
       background: #fafbfc;
       border: 1px solid var(--border-light);
       border-radius: 10px;
-      padding: 16px 18px;
-      font-size: 0.96rem;
+      padding: 14px 16px;
+      font-size: 0.88rem;
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -1600,8 +1600,18 @@
     }
 
     .exec-list li {
-      padding: 4px 0;
-      font-size: 0.95rem;
+      padding: 3px 0;
+      font-size: 0.87rem;
+    }
+
+    .org-treasurer-heading {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #d97706;
     }
 
     @media (max-width: 960px) {
@@ -1816,6 +1826,513 @@
         justify-self: start;
       }
     }
+
+    /* 5-Stat Floating Bar */
+    .stats-bar-wrap {
+      padding: 0 24px;
+      margin-top: -28px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .stats-bar {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      overflow: hidden;
+    }
+
+    .stat-item {
+      padding: 20px 14px;
+      text-align: center;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .stat-item:last-child {
+      border-right: 0;
+    }
+
+    .stat-icon {
+      color: #0d9488;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #0f2544;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Why Take Part */
+    .takehome-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .takehome-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .takehome-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .takehome-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .takehome-card h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f2544;
+    }
+
+    .takehome-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .format-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .format-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0f2544;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .format-pill svg {
+      color: #0d9488;
+      flex-shrink: 0;
+    }
+
+    .speakers-notice-box {
+      max-width: 560px;
+      margin: 22px auto 0;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.87rem;
+      color: #78350f;
+      line-height: 1.45;
+    }
+
+    /* 4-Column Fee Cards */
+    .fees-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .fees-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .fee-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fee-card.is-dark {
+      background: linear-gradient(155deg, #0b2653 0%, #071b3d 100%);
+      border-color: #163a70;
+      color: #ffffff;
+    }
+
+    .fee-icon {
+      color: #0d9488;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fee-card.is-dark .fee-icon {
+      color: #ffffff;
+    }
+
+    .fee-cat {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .fee-card.is-dark .fee-cat {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .fee-amount {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: #0f2544;
+      line-height: 1.1;
+    }
+
+    .fee-card.is-dark .fee-amount {
+      color: #ffffff;
+    }
+
+    .fee-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+
+    .fee-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d9488, #1d4ed8);
+    }
+
+    .fee-card.is-dark .fee-bar {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .fee-card.is-dark .fee-bar-fill {
+      width: 100%;
+      background: #f59e0b;
+    }
+
+    .fee-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .fee-card.is-dark .fee-link {
+      color: #fbbf24;
+    }
+
+    .fee-link:hover {
+      text-decoration: underline;
+    }
+
+    .fees-cta-wrap {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .btn-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b2247;
+      color: #ffffff;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(11, 34, 71, 0.22);
+    }
+
+    .btn-pill-dark:hover {
+      background: #133163;
+      text-decoration: none;
+    }
+
+    /* Dark Venue Banner + White QR Box */
+    .venue-banner {
+      background: linear-gradient(135deg, #061b41 0%, #0a2e63 100%);
+      border-radius: 18px;
+      padding: 36px 38px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 22px 46px rgba(6, 27, 65, 0.22);
+    }
+
+    .venue-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5eead4;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .venue-banner h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .venue-desc {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .venue-meta-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .venue-meta-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .venue-meta-list svg {
+      color: #5eead4;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .venue-qr-card {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+    }
+
+    .venue-qr-card h3 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: #0f2544;
+    }
+
+    .venue-qr-card p {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .venue-qr-card img {
+      display: block;
+      margin: 0 auto 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-orange-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-orange-pill:hover {
+      background: #fbbf24;
+      text-decoration: none;
+    }
+
+    /* Final CTA Section */
+    .final-cta {
+      background: linear-gradient(135deg, #061a3f 0%, #0b346b 100%);
+      color: #ffffff;
+      padding: 58px 24px;
+      text-align: center;
+    }
+
+    .final-cta-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .final-cta p {
+      margin: 0 auto 26px;
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      max-width: 580px;
+    }
+
+    .final-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .btn-whatsapp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-whatsapp-pill:hover {
+      background: #4ade80;
+      text-decoration: none;
+    }
+
+    .final-cta-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .final-cta-contacts a {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .final-cta-contacts a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom-bar {
+      max-width: var(--max-width);
+      margin: 22px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .stats-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .takehome-grid,
+      .fees-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .venue-banner {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-bar-wrap {
+        padding: 0 16px;
+        margin-top: -20px;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:last-child {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .takehome-grid,
+      .fees-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1896,6 +2413,47 @@
         </aside>
       </div>
     </section>
+
+    <!-- 5-Stat Floating Bar -->
+    <div class="stats-bar-wrap" aria-label="Conference highlights">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <span class="stat-value">2</span>
+          <span class="stat-label">days of programme</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M12 7.2V12m0 0-4.6 4.2M12 12l4.6 4.2"/></svg>
+          </span>
+          <span class="stat-value">7</span>
+          <span class="stat-label">scientific domains</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M6.5 14h11"/></svg>
+          </span>
+          <span class="stat-value">14</span>
+          <span class="stat-label">topic areas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9.5" cy="12" r="4.5"/><circle cx="14.5" cy="12" r="4.5"/></svg>
+          </span>
+          <span class="stat-value">4</span>
+          <span class="stat-label">partner societies</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </span>
+          <span class="stat-value">Hybrid</span>
+          <span class="stat-label">in person and online</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Quick Portal Strip -->
     <nav class="quick-strip" aria-label="Quick conference sections">
@@ -2104,6 +2662,75 @@
       </div>
     </section>
 
+    <!-- Why Take Part / What Delegates Take Home -->
+    <section class="section" id="take-home" style="background: #f8fafc;">
+      <div class="wrap">
+        <div class="takehome-header">
+          <span class="tracks-eyebrow">Why Take Part</span>
+          <h2 class="section-title">What delegates take home</h2>
+          <p class="lead">For two days, students share the halls and poster boards with senior scientists and industry chemists.</p>
+        </div>
+
+        <div class="takehome-grid">
+          <article class="takehome-card">
+            <div class="takehome-icon" style="background: #1d4ed8;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9.5" cy="12" r="4.5"/><circle cx="14.5" cy="12" r="4.5"/></svg>
+            </div>
+            <h3>Colleagues from other fields</h3>
+            <p>Meet biologists and computational scientists who approach your research problem from another direction.</p>
+          </article>
+
+          <article class="takehome-card">
+            <div class="takehome-icon" style="background: #7c3aed;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            </div>
+            <h3>Room for young scientists</h3>
+            <p>Separate presentation slots and poster sessions put students and scholars in front of experienced researchers.</p>
+          </article>
+
+          <article class="takehome-card">
+            <div class="takehome-icon" style="background: #d97706;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>Your work in print</h3>
+            <p>Abstracts from registered presenting authors are published in the conference abstract book.</p>
+          </article>
+
+          <article class="takehome-card">
+            <div class="takehome-icon" style="background: #0d9488;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>New research partners</h3>
+            <p>Talk through methods with people who use different ones, and leave with contacts worth keeping.</p>
+          </article>
+        </div>
+
+        <div class="format-pills" aria-label="Presentation formats">
+          <span class="format-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+            Plenary &amp; invited lectures
+          </span>
+          <span class="format-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Oral presentations
+          </span>
+          <span class="format-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            Young scientist presentations
+          </span>
+          <span class="format-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+            Poster sessions
+          </span>
+        </div>
+
+        <div class="speakers-notice-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" style="flex-shrink: 0;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          <div><strong>Speakers to be announced.</strong> Plenary and invited lecturers will be listed here as they are confirmed.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- Keynote & Invited Speakers (Connected Carousel) -->
     <section class="section" id="speakers">
       <div class="wrap">
@@ -2142,34 +2769,67 @@
     <!-- Registration & Abstract Submission Guidelines -->
     <section class="section section-alt" id="guidelines">
       <div class="wrap">
-        <h2 class="section-title">Registration &amp; Abstract Submission</h2>
+        <div class="fees-header" id="registration">
+          <span class="tracks-eyebrow">₹ Registration Fee</span>
+          <h2 class="section-title">Choose your delegate category</h2>
+          <p class="lead" style="margin: 0 auto;">Fees are in Indian rupees (INR).</p>
+        </div>
 
-        <div class="grid-equal">
-          <div class="panel-card" id="registration">
-            <h3>Registration Fees</h3>
-            <ul class="plain-list">
-              <li><strong>Foreign Delegates:</strong> ₹ 5000/-</li>
-              <li><strong>Faculty / Scientists:</strong> ₹ 2000/-</li>
-              <li><strong>Research Scholar:</strong> ₹ 1500/-</li>
-              <li><strong>PG / UG Students:</strong> ₹ 750/-</li>
-              <li><strong>Note:</strong> Presenting authors must be registered to appear in the scientific programme and abstract book.</li>
-            </ul>
-            <div class="qr-wrap">
-              <img class="qr-img" src="registration-qr.jpg" alt="QR Code for FCASI-CUBE AI 2027 Registration" width="148" height="148" style="width: 148px; height: 148px;">
-              <p class="qr-caption">Scan QR code or click below to register</p>
-              <a class="btn btn-primary" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer" style="width: 100%; text-align: center;">Registration Form &rarr;</a>
-            </div>
-          </div>
+        <div class="fees-grid">
+          <article class="fee-card">
+            <span class="fee-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            </span>
+            <span class="fee-cat">UG / PG students</span>
+            <span class="fee-amount">&#8377;750</span>
+            <div class="fee-bar"><div class="fee-bar-fill" style="width: 22%;"></div></div>
+            <a class="fee-link" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register as a student &rarr;</a>
+          </article>
 
-          <div class="panel-card" id="abstracts">
-            <h3>Abstract Submission Guidelines</h3>
-            <ul class="plain-list">
-              <li><strong>Presentation Modes:</strong> Invited Lectures, Oral Presentations, and Poster Sessions</li>
-              <li><strong>Abstract Template:</strong> Click <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>Abstract Template</strong></a>, download it from the File Menu, and upload your abstract file saved as <code>AuthorName.doc</code> or <code>AuthorName.docx</code>.</li>
-              <li><strong>Poster Specifications:</strong> Standard academic poster dimensions will be specified in the acceptance circular.</li>
-              <li><strong>Submission Deadline:</strong> 27 December 2026</li>
-            </ul>
-          </div>
+          <article class="fee-card">
+            <span class="fee-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M6.5 14h11"/></svg>
+            </span>
+            <span class="fee-cat">Research scholars</span>
+            <span class="fee-amount">&#8377;1,500</span>
+            <div class="fee-bar"><div class="fee-bar-fill" style="width: 38%;"></div></div>
+            <a class="fee-link" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register as a scholar &rarr;</a>
+          </article>
+
+          <article class="fee-card">
+            <span class="fee-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="fee-cat">Faculty / scientists</span>
+            <span class="fee-amount">&#8377;2,000</span>
+            <div class="fee-bar"><div class="fee-bar-fill" style="width: 52%;"></div></div>
+            <a class="fee-link" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register as faculty &rarr;</a>
+          </article>
+
+          <article class="fee-card is-dark">
+            <span class="fee-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <span class="fee-cat">Foreign delegates</span>
+            <span class="fee-amount">&#8377;5,000</span>
+            <div class="fee-bar"><div class="fee-bar-fill"></div></div>
+            <a class="fee-link" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register from abroad &rarr;</a>
+          </article>
+        </div>
+
+        <div class="fees-cta-wrap">
+          <a class="btn-pill-dark" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Complete your registration &rarr;</a>
+        </div>
+
+        <div class="panel-card" id="abstracts">
+          <h3>Abstract Submission Guidelines</h3>
+          <ul class="plain-list">
+            <li><strong>Presentation Modes:</strong> Invited Lectures, Oral Presentations, and Poster Sessions</li>
+            <li><strong>Abstract Template:</strong> Click <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>Abstract Template</strong></a>, download it from the File Menu, and upload your abstract file saved as <code>AuthorName.doc</code> or <code>AuthorName.docx</code>.</li>
+            <li><strong>Poster Specifications:</strong> Standard academic poster dimensions will be specified in the acceptance circular.</li>
+            <li><strong>Submission Deadline:</strong> 27 December 2026</li>
+            <li><strong>Note:</strong> Presenting authors must be registered to appear in the scientific programme and abstract book.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -2228,45 +2888,46 @@
                 Head, Department of Chemistry
               </div>
               <div class="org-subcard">
-                <span class="committee-role">Co-Chairperson</span>
+                <span class="committee-role">Co-Chairpersons</span>
                 <strong>Prof. Asha Jain</strong><br>
                 <strong>Prof. Rahul Joshi</strong><br>
                 <strong>Prof. Jyoti Sharma</strong><br>
-                <strong>Dr. R.K. Gunsaria</strong><br>
-                <strong>Dr. Harshita Sachdeva</strong>
+                <strong>Dr. Harshita Sachdeva</strong><br>
+                <strong>Dr. R.K. Gunsaria</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Convener</span>
                 <strong>Dr. Ramhari Meena</strong>
               </div>
               <div class="org-subcard">
-                <span class="committee-role">Co Conveners</span>
+                <span class="committee-role">Co-Conveners</span>
                 <strong>Dr. Ammilal Rao</strong><br>
                 <strong>Dr. Anjali Guleria</strong><br>
                 <strong>Dr. Kumud Tanwar</strong><br>
-                <strong>Dr. PL Meena</strong><br>
+                <strong>Dr. P.L. Meena</strong><br>
                 <strong>Dr. Vijay Parewa</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Coordinators</span>
-                <strong>Dr. DK Mahawar</strong><br>
+                <strong>Dr. D.K. Mahawar</strong><br>
                 <strong>Dr. Mamta Ranka</strong><br>
                 <strong>Dr. Pragati Fageria</strong><br>
                 <strong>Dr. Riya Sailani</strong><br>
                 <strong>Dr. Suchitra</strong>
               </div>
               <div class="org-subcard">
-                <span class="committee-role">Co Coordinators</span>
+                <span class="committee-role">Co-Coordinators</span>
                 <strong>Dr. Ajay Kumar Surela</strong><br>
                 <strong>Dr. Jaya Mathur</strong><br>
                 <strong>Dr. Ritu Saharan</strong><br>
-                <strong>Dr. Tek Chand Sharma</strong>
+                <strong>Dr. TekChand Sharma</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Organizing Secretary</span>
-                <strong>Dr. KK Jhankal</strong><br>
-                <strong>Dr. Swati Bugalia</strong><br>
-                <strong>Org. Secy. &amp; Treasurer:</strong> Dr. Lalita Kumari
+                <strong>Dr. K.K. Jhankal</strong><br>
+                <strong>Dr. Swati Bugalia</strong>
+                <span class="org-treasurer-heading">Org. Secy. &amp; Treasurer:</span>
+                <strong>Dr. Lalita Kumari</strong>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Joint Organizing Secretary</span>
@@ -2279,13 +2940,13 @@
               <div class="org-subcard full-span">
                 <span class="committee-role">Executive Committee Conveners</span>
                 <ul class="exec-list">
-                  <li><strong>Certificate</strong> - Dr. Bhanupriya Mordhiya, Dr. Asha Verma, Dr. Asha Gurjar</li>
-                  <li><strong>Accommodation Committee</strong> - Dr. Savita Meena, Dr. Meenakshi, Dr. Amanpal Singh</li>
+                  <li><strong>Accommodation</strong> - Dr. Meenakshi, Dr. Savita Meena, Dr. Amanpal Singh</li>
+                  <li><strong>Catering</strong> - Dr. Manisha, Dr. Vijay Beniwal, Dr. Mamraj Singh</li>
+                  <li><strong>Certificate</strong> - Dr. Asha Verma, Dr. Asha Gurjar, Dr. Bhanupriya Mordhiya</li>
                   <li><strong>Poster Session</strong> - Dr. Dinesh Kumar Jangid, Dr. Lokesh Baloat</li>
-                  <li><strong>Reception</strong> - Dr. Naveen Sharma, Dr. Jyoti Jain, Dr. Reena Sangwan</li>
-                  <li><strong>Publicity Media</strong> - Dr. Preeti Mishra, Dr. Manju Baghmar, Dr. Ankur</li>
-                  <li><strong>Technical Session Venue</strong> - Dr. Pradeep Muwal, Dr. Anoop Singh Meena</li>
-                  <li><strong>Catering</strong> - Dr. Vijay Beniwal, Dr. Manisha, Dr. Mamraj Singh</li>
+                  <li><strong>Press &amp; Media</strong> - Dr. Ankur, Dr. Preeti Mishra, Dr. Manju Baghmar</li>
+                  <li><strong>Reception</strong> - Dr. Naveen Sharma, Dr. Reena Sangwan, Dr. Jyoti Jain</li>
+                  <li><strong>Technical Session Venue</strong> - Dr. Anoop Singh Meena, Dr. Pradeep Muwal</li>
                 </ul>
               </div>
             </div>
@@ -2314,25 +2975,36 @@
 
     <!-- Venue & Host City -->
     <section class="section" id="venue">
-      <div class="wrap grid-equal">
-        <div class="panel-card">
-          <h3>Host Institute: Department of Chemistry, University of Rajasthan</h3>
-          <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.93rem;">
-            Established as a Centre of Advanced Studies, the Department of Chemistry at the University of Rajasthan, Jaipur is a premier centre for chemical research and postgraduate education in India.
-          </p>
-          <p style="margin: 0; color: var(--muted); font-size: 0.91rem;">
-            Campus hall locations and technical session venues will be shared in the programme schedule.
-          </p>
-        </div>
+      <div class="wrap">
+        <div class="venue-banner">
+          <div>
+            <span class="venue-eyebrow">Venue</span>
+            <h2>Jaipur, the Pink City</h2>
+            <p class="venue-desc">
+              The conference is hosted by the Department of Chemistry on the University of Rajasthan campus. Hall locations will appear in the programme schedule.
+            </p>
+            <ul class="venue-meta-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Vigyan Bhawan, Department of Chemistry, University of Rajasthan, Jaipur</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>2-3 January 2027</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                <span>Hybrid: attend in person or online</span>
+              </li>
+            </ul>
+          </div>
 
-        <div class="panel-card">
-          <h3>Venue City: Jaipur, Rajasthan</h3>
-          <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.93rem;">
-            Jaipur, the capital of Rajasthan, is well connected via Jaipur International Airport (JAI), Jaipur Junction railway station, and major national highways.
-          </p>
-          <p style="margin: 0; color: var(--muted); font-size: 0.91rem;">
-            Accommodation options near the university campus and local travel guidance will be included in the official circular.
-          </p>
+          <div class="venue-qr-card">
+            <h3>Scan to register</h3>
+            <p>Or use this link to register and upload your abstract.</p>
+            <img src="registration-qr.jpg" alt="QR Code for FCASI-CUBE AI 2027 Registration" width="136" height="136" style="width: 136px; height: 136px;">
+            <a class="btn-orange-pill" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Open the form &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -2575,6 +3247,21 @@
         </div>
       </div>
     </section>
+    <!-- Final CTA Banner -->
+    <section class="final-cta" aria-label="Registration call to action">
+      <div class="final-cta-inner">
+        <h2>Bring your research to Jaipur this January</h2>
+        <p>Abstracts close on 28 December 2026. Register today and present your work at a conference whose inaugural session honours a founder of FCASI.</p>
+        <div class="final-cta-actions">
+          <a class="btn-orange-pill" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register and submit abstract &rarr;</a>
+          <a class="btn-whatsapp-pill" href="https://wa.me/?text=FCASI-CUBE%20AI%202027%20-%20International%20Conference%20on%20Chemistry%20Unified%20with%20Biosciences%20and%20Emerging%20AI%2C%202-3%20January%202027%20at%20University%20of%20Rajasthan%2C%20Jaipur.%20Register%3A%20https%3A%2F%2Ffcasi-cube-ai-2027.github.io%2F" target="_blank" rel="noopener noreferrer">Share with your lab group</a>
+        </div>
+        <div class="final-cta-contacts">
+          <a href="tel:+919462230068">&#128222; 09462230068</a>
+          <a href="mailto:cube.fcasi.uor@gmail.com">&#9993; cube.fcasi.uor@gmail.com</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -2585,7 +3272,6 @@
         · Department of Chemistry<br>
         · University of Rajasthan, Jaipur, India<br>
         <span style="display: inline-block; margin-top: 8px;">2-3 January 2027 &nbsp;|&nbsp; <a href="#support" style="color: #ffffff;">Support &amp; Contacts</a></span><br>
-        <span style="display: inline-block; margin-top: 6px; font-size: 0.82rem; color: #94a3b8;">&copy; 2026 Centre of Advanced Studies, Department of Chemistry, University of Rajasthan. All rights reserved.</span>
         <nav class="footer-links" aria-label="Footer navigation" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; flex-wrap: wrap; gap: 10px 18px;">
             <a href="#top">Top</a>
@@ -2608,6 +3294,9 @@
         <span>Made with ❤️ by CCT Students</span>
         <img src="cct-students-logo.svg" alt="CCT Students Logo" width="44" height="44" style="background: #ffffff; border-radius: 6px; padding: 2px; display: block;">
       </a>
+    </div>
+    <div class="footer-bottom-bar">
+      &copy; 2026 Centre of Advanced Studies, Department of Chemistry, University of Rajasthan. All rights reserved.
     </div>
   </footer>
 
