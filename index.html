@@ -2331,6 +2331,10 @@
         grid-template-columns: repeat(3, 1fr);
       }
 
+      .stat-item {
+        border-bottom: 1px solid var(--border-light);
+      }
+
       .takehome-grid,
       .fees-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -2343,23 +2347,84 @@
     }
 
     @media (max-width: 640px) {
+      html, body {
+        overflow-x: hidden;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
       .stats-bar-wrap {
         padding: 0 16px;
-        margin-top: -20px;
+        margin-top: -18px;
       }
 
       .stats-bar {
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .stat-item {
+        padding: 14px 10px;
+      }
+
+      .stat-item:nth-child(2n) {
+        border-right: 0;
+      }
+
       .stat-item:last-child {
         grid-column: 1 / -1;
-        border-top: 1px solid var(--border-light);
+        border-right: 0;
+        border-bottom: 0;
+      }
+
+      .stat-value {
+        font-size: 1.45rem;
       }
 
       .takehome-grid,
       .fees-grid {
         grid-template-columns: 1fr;
+      }
+
+      .format-pills {
+        gap: 8px;
+      }
+
+      .format-pill {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+      }
+
+      .venue-banner {
+        padding: 24px 18px;
+        gap: 22px;
+      }
+
+      .venue-qr-card {
+        padding: 20px 16px;
+      }
+
+      .final-cta {
+        padding: 44px 18px;
+      }
+
+      .final-cta-actions .btn-orange-pill,
+      .final-cta-actions .btn-whatsapp-pill {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+      }
+
+      .org-member-row {
+        font-size: 0.84rem;
       }
     }
   </style>
