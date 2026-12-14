@@ -1604,6 +1604,26 @@
       font-size: 0.87rem;
     }
 
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      margin-top: 10px;
+    }
+
+    .exec-grid .exec-list {
+      margin: 0;
+    }
+
+    .org-span-2 {
+      grid-row: span 2;
+    }
+
+    .org-member-row {
+      display: block;
+      margin-bottom: 2px;
+    }
+
     .org-treasurer-heading {
       display: block;
       margin-top: 8px;
@@ -1633,6 +1653,15 @@
 
       .org-subgrid {
         grid-template-columns: 1fr;
+      }
+
+      .org-span-2 {
+        grid-row: auto;
+      }
+
+      .exec-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
       }
 
       .committee-box {
@@ -2386,7 +2415,8 @@
           </div>
           <div class="hero-actions">
             <a class="btn btn-gold" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register and submit abstract &rarr;</a>
-            <a class="btn btn-ghost" href="#themes">See the tracks</a>
+            <a class="btn btn-ghost" href="#themes">Scientific Tracks</a>
+            <a class="btn btn-ghost" href="fcasi-announcement-flyer.jpg" download="FCASI-CUBE-AI-2027-Announcement-Flyer.jpg">Announcement Flyer &darr;</a>
           </div>
         </div>
 
@@ -2491,7 +2521,7 @@
             <strong>In Association with:</strong>
             <ul style="margin: 8px 0 0; padding-left: 20px;">
               <li>Association of Chemistry Teachers</li>
-              <li>Indian Society of Chemists &amp; Biologist (ISCB) Jaipur Chapter</li>
+              <li>Indian Society of Chemists &amp; Biologist (ISCB)</li>
               <li>Society for Materials Chemistry (SMC) Jaipur Chapter</li>
               <li>Chemical Research Society of India (CRSI) Jaipur Chapter</li>
             </ul>
@@ -2677,7 +2707,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9.5" cy="12" r="4.5"/><circle cx="14.5" cy="12" r="4.5"/></svg>
             </div>
             <h3>Colleagues from other fields</h3>
-            <p>Meet biologists and computational scientists who approach your research problem from another direction.</p>
+            <p>Meet chemists, biologists and computational scientists who approach your research problem from another direction.</p>
           </article>
 
           <article class="takehome-card">
@@ -2693,7 +2723,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </div>
             <h3>Your work in print</h3>
-            <p>Abstracts from registered presenting authors are published in the conference abstract book.</p>
+            <p>Abstracts from registered presenting authors are published in the conference e-abstract book.</p>
           </article>
 
           <article class="takehome-card">
@@ -2701,7 +2731,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <h3>New research partners</h3>
-            <p>Talk through methods with people who use different ones, and leave with contacts worth keeping.</p>
+            <p>Talk through methods with people who use different ones, and leave with contacts worth keeping for future collaborations.</p>
           </article>
         </div>
 
@@ -2825,7 +2855,8 @@
           <h3>Abstract Submission Guidelines</h3>
           <ul class="plain-list">
             <li><strong>Presentation Modes:</strong> Invited Lectures, Oral Presentations, and Poster Sessions</li>
-            <li><strong>Abstract Template:</strong> Click <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>Abstract Template</strong></a>, download it from the File Menu, and upload your abstract file saved as <code>AuthorName.doc</code> or <code>AuthorName.docx</code>.</li>
+            <li><strong>Abstract Template:</strong> Click <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/export?format=docx" download="FCASI-CUBE-AI-2027-Abstract-Template.docx" rel="noopener noreferrer"><strong>Download Abstract Template (.docx)</strong></a> (or <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/edit?usp=sharing" target="_blank" rel="noopener noreferrer">view online</a>), and upload your abstract file saved as <code>AuthorName.doc</code> or <code>AuthorName.docx</code>.</li>
+            <li><strong>Announcement Flyer:</strong> <a href="fcasi-announcement-flyer.jpg" download="FCASI-CUBE-AI-2027-Announcement-Flyer.jpg"><strong>Download Official Announcement Flyer &darr;</strong></a></li>
             <li><strong>Poster Specifications:</strong> Standard academic poster dimensions will be specified in the acceptance circular.</li>
             <li><strong>Submission Deadline:</strong> 27 December 2026</li>
             <li><strong>Note:</strong> Presenting authors must be registered to appear in the scientific programme and abstract book.</li>
@@ -2844,7 +2875,10 @@
             <tbody>
               <tr>
                 <td><strong>First Circular &amp; Abstract Portal</strong></td>
-                <td class="status-text">Forthcoming</td>
+                <td class="status-text">
+                  <a href="fcasi-announcement-flyer.jpg" download="FCASI-CUBE-AI-2027-Announcement-Flyer.jpg">Announcement Flyer &darr;</a> &middot;
+                  <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/export?format=docx" download="FCASI-CUBE-AI-2027-Abstract-Template.docx" rel="noopener noreferrer">Abstract Template &darr;</a>
+                </td>
               </tr>
               <tr>
                 <td><strong>Abstract Submission Deadline</strong></td>
@@ -2888,66 +2922,49 @@
                 Head, Department of Chemistry
               </div>
               <div class="org-subcard">
-                <span class="committee-role">Co-Chairpersons</span>
-                <strong>Prof. Asha Jain</strong><br>
-                <strong>Prof. Rahul Joshi</strong><br>
-                <strong>Prof. Jyoti Sharma</strong><br>
-                <strong>Dr. Harshita Sachdeva</strong><br>
-                <strong>Dr. R.K. Gunsaria</strong>
-              </div>
-              <div class="org-subcard">
                 <span class="committee-role">Convener</span>
                 <strong>Dr. Ramhari Meena</strong>
+                <span class="committee-role" style="margin-top: 12px;">Co-Conveners</span>
+                <span class="org-member-row"><strong>Dr. Ammilal Rao</strong> &middot; <strong>Dr. Anjali Guleria</strong> &middot; <strong>Dr. Kumud Tanwar</strong></span>
+                <span class="org-member-row"><strong>Dr. P.L. Meena</strong> &middot; <strong>Dr. Vijay Parewa</strong></span>
               </div>
               <div class="org-subcard">
-                <span class="committee-role">Co-Conveners</span>
-                <strong>Dr. Ammilal Rao</strong><br>
-                <strong>Dr. Anjali Guleria</strong><br>
-                <strong>Dr. Kumud Tanwar</strong><br>
-                <strong>Dr. P.L. Meena</strong><br>
-                <strong>Dr. Vijay Parewa</strong>
+                <span class="committee-role">Co-Chairpersons</span>
+                <span class="org-member-row"><strong>Prof. Asha Jain</strong> &middot; <strong>Prof. Rahul Joshi</strong> &middot; <strong>Prof. Jyoti Sharma</strong></span>
+                <span class="org-member-row"><strong>Dr. Harshita Sachdeva</strong> &middot; <strong>Dr. R.K. Gunsaria</strong></span>
+              </div>
+              <div class="org-subcard org-span-2">
+                <span class="committee-role">Organizing Secretary</span>
+                <span class="org-member-row"><strong>Dr. K.K. Jhankal</strong> &middot; <strong>Dr. Swati Bugalia</strong></span>
+                <span class="org-treasurer-heading">Treasurer:</span>
+                <span class="org-member-row"><strong>Dr. Lalita Kumari</strong></span>
+                <span class="committee-role" style="margin-top: 14px;">Joint Organizing Secretary</span>
+                <span class="org-member-row"><strong>Dr. Anita Kumari</strong> &middot; <strong>Dr. Deepika</strong> &middot; <strong>Dr. Neha Jain</strong></span>
+                <span class="org-member-row"><strong>Dr. Amit Sharma</strong> &middot; <strong>Dr. Swati Meena</strong></span>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Coordinators</span>
-                <strong>Dr. D.K. Mahawar</strong><br>
-                <strong>Dr. Mamta Ranka</strong><br>
-                <strong>Dr. Pragati Fageria</strong><br>
-                <strong>Dr. Riya Sailani</strong><br>
-                <strong>Dr. Suchitra</strong>
-              </div>
-              <div class="org-subcard">
-                <span class="committee-role">Co-Coordinators</span>
-                <strong>Dr. Ajay Kumar Surela</strong><br>
-                <strong>Dr. Jaya Mathur</strong><br>
-                <strong>Dr. Ritu Saharan</strong><br>
-                <strong>Dr. TekChand Sharma</strong>
-              </div>
-              <div class="org-subcard">
-                <span class="committee-role">Organizing Secretary</span>
-                <strong>Dr. K.K. Jhankal</strong><br>
-                <strong>Dr. Swati Bugalia</strong>
-                <span class="org-treasurer-heading">Org. Secy. &amp; Treasurer:</span>
-                <strong>Dr. Lalita Kumari</strong>
-              </div>
-              <div class="org-subcard">
-                <span class="committee-role">Joint Organizing Secretary</span>
-                <strong>Dr. Anita Kumari</strong><br>
-                <strong>Dr. Deepika</strong><br>
-                <strong>Dr. Neha Jain</strong><br>
-                <strong>Dr. Amit Sharma</strong><br>
-                <strong>Dr. Swati Meena</strong>
+                <span class="org-member-row"><strong>Dr. D.K. Mahawar</strong> &middot; <strong>Dr. Mamta Ranka</strong> &middot; <strong>Dr. Pragati Fageria</strong></span>
+                <span class="org-member-row"><strong>Dr. Riya Sailani</strong> &middot; <strong>Dr. Suchitra</strong></span>
+                <span class="committee-role" style="margin-top: 12px;">Co-Coordinators</span>
+                <span class="org-member-row"><strong>Dr. Ajay Kumar Surela</strong> &middot; <strong>Dr. Jaya Mathur</strong></span>
+                <span class="org-member-row"><strong>Dr. Ritu Saharan</strong> &middot; <strong>Dr. TekChand Sharma</strong></span>
               </div>
               <div class="org-subcard full-span">
-                <span class="committee-role">Executive Committee Conveners</span>
-                <ul class="exec-list">
-                  <li><strong>Accommodation</strong> - Dr. Meenakshi, Dr. Savita Meena, Dr. Amanpal Singh</li>
-                  <li><strong>Catering</strong> - Dr. Manisha, Dr. Vijay Beniwal, Dr. Mamraj Singh</li>
-                  <li><strong>Certificate</strong> - Dr. Asha Verma, Dr. Asha Gurjar, Dr. Bhanupriya Mordhiya</li>
-                  <li><strong>Poster Session</strong> - Dr. Dinesh Kumar Jangid, Dr. Lokesh Baloat</li>
-                  <li><strong>Press &amp; Media</strong> - Dr. Ankur, Dr. Preeti Mishra, Dr. Manju Baghmar</li>
-                  <li><strong>Reception</strong> - Dr. Naveen Sharma, Dr. Reena Sangwan, Dr. Jyoti Jain</li>
-                  <li><strong>Technical Session Venue</strong> - Dr. Anoop Singh Meena, Dr. Pradeep Muwal</li>
-                </ul>
+                <span class="committee-role" style="text-align: center;">Executive Committee Conveners</span>
+                <div class="exec-grid">
+                  <ul class="exec-list">
+                    <li><strong>Accommodation</strong> - Dr. Meenakshi, Dr. Savita Meena, Dr. Amanpal Singh</li>
+                    <li><strong>Catering</strong> - Dr. Manisha, Dr. Vijay Beniwal, Dr. Mamraj Singh</li>
+                    <li><strong>Certificate</strong> - Dr. Asha Verma, Dr. Asha Gurjar, Dr. Bhanupriya Mordhiya</li>
+                    <li><strong>Technical Session Venue</strong> - Dr. Anoop Singh Meena, Dr. Pradeep Muwal</li>
+                  </ul>
+                  <ul class="exec-list">
+                    <li><strong>Poster Session</strong> - Dr. Dinesh Kumar Jangid, Dr. Lokesh Baloat</li>
+                    <li><strong>Press &amp; Media</strong> - Dr. Ankur, Dr. Preeti Mishra, Dr. Manju Baghmar</li>
+                    <li><strong>Reception</strong> - Dr. Naveen Sharma, Dr. Reena Sangwan, Dr. Jyoti Jain</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
