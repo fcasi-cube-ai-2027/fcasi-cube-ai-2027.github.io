@@ -1634,6 +1634,43 @@
       color: #d97706;
     }
 
+    .oc-layout {
+      align-items: stretch;
+    }
+
+    .oc-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .oc-card .committee-role {
+      margin: 18px 0 8px;
+    }
+
+    .oc-card .committee-role:first-child {
+      margin-top: 0;
+    }
+
+    .oc-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .oc-card .oc-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 400;
+    }
+
+    .oc-card .oc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 36px;
+      align-items: flex-start;
+    }
+
     @media (max-width: 960px) {
       .committees-split {
         grid-template-columns: 1fr;
@@ -3047,41 +3084,43 @@
         <div class="committees-split">
           <div class="committee-box">
             <h2 class="committee-box-title">Organizing Committee</h2>
-            <div class="org-subgrid">
-              <div class="org-subcard">
+            <div class="org-subgrid oc-layout">
+              <div class="org-subcard oc-card">
                 <span class="committee-role">Conference Chair</span>
-                <strong>Prof. Neelima Gupta</strong><br>
-                Head, Department of Chemistry
-              </div>
-              <div class="org-subcard">
-                <span class="committee-role">Convener</span>
-                <strong>Dr. Ramhari Meena</strong>
-                <span class="committee-role" style="margin-top: 12px;">Co-Conveners</span>
-                <span class="org-member-row"><strong>Dr. Ammilal Rao</strong> &middot; <strong>Dr. Anjali Guleria</strong> &middot; <strong>Dr. Kumud Tanwar</strong></span>
-                <span class="org-member-row"><strong>Dr. P.L. Meena</strong> &middot; <strong>Dr. Vijay Parewa</strong></span>
-              </div>
-              <div class="org-subcard">
+                <p>Prof. Neelima Gupta, FRSC&nbsp;&nbsp; <span class="oc-sub">Head, Department of Chemistry</span></p>
                 <span class="committee-role">Co-Chairpersons</span>
-                <span class="org-member-row"><strong>Prof. Asha Jain</strong> &middot; <strong>Prof. Rahul Joshi</strong> &middot; <strong>Prof. Jyoti Sharma</strong></span>
-                <span class="org-member-row"><strong>Dr. Harshita Sachdeva</strong> &middot; <strong>Dr. R.K. Gunsaria</strong></span>
+                <p><span class="org-member-row"><strong>Prof. Asha Jain</strong> &middot; <strong>Prof. Rahul Joshi</strong> &middot; <strong>Prof. Jyoti Sharma</strong></span><span class="org-member-row"><strong>Dr. Harshita Sachdeva</strong> &middot; <strong>Dr. R.K. Gunsaria</strong></span></p>
               </div>
-              <div class="org-subcard org-span-2">
-                <span class="committee-role">Organizing Secretary</span>
-                <span class="org-member-row"><strong>Dr. K.K. Jhankal</strong> &middot; <strong>Dr. Swati Bugalia</strong></span>
-                <span class="org-treasurer-heading">Treasurer:</span>
-                <span class="org-member-row"><strong>Dr. Lalita Kumari</strong></span>
-                <span class="committee-role" style="margin-top: 14px;">Joint Organizing Secretary</span>
-                <span class="org-member-row"><strong>Dr. Anita Kumari</strong> &middot; <strong>Dr. Deepika</strong> &middot; <strong>Dr. Neha Jain</strong></span>
-                <span class="org-member-row"><strong>Dr. Amit Sharma</strong> &middot; <strong>Dr. Swati Meena</strong></span>
+
+              <div class="org-subcard oc-card">
+                <span class="committee-role">Convener</span>
+                <p>Dr. Ramhari Meena</p>
+                <span class="committee-role">Co-Conveners</span>
+                <p><span class="org-member-row"><strong>Dr. Ammilal Rao</strong> &middot; <strong>Dr. Anjali Guleria</strong> &middot; <strong>Dr. Kumud Tanwar</strong></span><span class="org-member-row"><strong>Dr. P.L. Meena</strong> &middot; <strong>Dr. Vijay Parewa</strong></span></p>
               </div>
-              <div class="org-subcard">
+
+              <div class="org-subcard oc-card">
                 <span class="committee-role">Coordinators</span>
-                <span class="org-member-row"><strong>Dr. D.K. Mahawar</strong> &middot; <strong>Dr. Mamta Ranka</strong> &middot; <strong>Dr. Pragati Fageria</strong></span>
-                <span class="org-member-row"><strong>Dr. Riya Sailani</strong> &middot; <strong>Dr. Suchitra</strong></span>
-                <span class="committee-role" style="margin-top: 12px;">Co-Coordinators</span>
-                <span class="org-member-row"><strong>Dr. Ajay Kumar Surela</strong> &middot; <strong>Dr. Jaya Mathur</strong></span>
-                <span class="org-member-row"><strong>Dr. Ritu Saharan</strong> &middot; <strong>Dr. TekChand Sharma</strong></span>
+                <p><span class="org-member-row"><strong>Dr. D.K. Mahawar</strong> &middot; <strong>Dr. Mamta Ranka</strong> &middot; <strong>Dr. Pragati Fageria</strong></span><span class="org-member-row"><strong>Dr. Riya Sailani</strong> &middot; <strong>Dr. Suchitra</strong></span></p>
+                <span class="committee-role">Co-Coordinators</span>
+                <p><span class="org-member-row"><strong>Dr. Ajay Kumar Surela</strong> &middot; <strong>Dr. Jaya Mathur</strong></span><span class="org-member-row"><strong>Dr. Ritu Saharan</strong> &middot; <strong>Dr. Tekchand Sharma</strong></span></p>
               </div>
+
+              <div class="org-subcard oc-card">
+                <div class="oc-row">
+                  <div>
+                    <span class="committee-role">Organizing Secretaries</span>
+                    <p><span class="org-member-row"><strong>Dr. Krishna Kr. Jhankal</strong> &middot; <strong>Dr. Swati Bugalia</strong></span></p>
+                  </div>
+                  <div>
+                    <span class="committee-role">Treasurer</span>
+                    <p>Dr. Lalita Kumari</p>
+                  </div>
+                </div>
+                <span class="committee-role">Jt. Organizing Secretaries</span>
+                <p><span class="org-member-row"><strong>Dr. Anita Kumari</strong> &middot; <strong>Dr. Deepika</strong> &middot; <strong>Dr. Neha Jain</strong></span><span class="org-member-row"><strong>Dr. Amit Sharma</strong> &middot; <strong>Dr. Swati Meena</strong></span></p>
+              </div>
+
               <div class="org-subcard full-span">
                 <span class="committee-role" style="text-align: center;">Executive Committee Conveners</span>
                 <div class="exec-grid">
