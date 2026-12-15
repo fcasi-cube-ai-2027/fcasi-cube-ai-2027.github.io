@@ -29,7 +29,7 @@ Made with ❤️ by CCT  Students.
 
 | Contributor | Contribution |
 | --- | --- |
-| [Sarthak Yadav](https://github.com/sarthak2633u) | Management and development of UI/UX for digital assets (website, repository,etc.) |
+| [Sarthak Yadav](https://github.com/sarthak2633u) | Management and development of UI/UX for digital assets (website, repositories,etc.) |
 | [Prince](https://www.linkedin.com/in/prince-raj-singh-rathore-b47727414/) ([GitHub](https://github.com/Prince1904247)) | Web development |
 | [Aaditya Kumawat](https://github.com/AADITYAKUMAWAT) &  [Maitri](https://www.linkedin.com/in/maitri-srivastava-53896a439/) ([GitHub](https://github.com/maitrz)) | Content curation, Information management and Validation |
 
