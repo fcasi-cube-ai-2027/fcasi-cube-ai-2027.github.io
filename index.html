@@ -1682,9 +1682,45 @@
       align-items: flex-start;
     }
 
+    .advisory-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 22px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .advisory-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 18px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .advisory-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .advisory-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
     @media (max-width: 960px) {
       .committees-split {
         grid-template-columns: 1fr;
+      }
+
+      .advisory-grid-3,
+      .advisory-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -1707,7 +1743,9 @@
         grid-row: auto;
       }
 
-      .exec-grid {
+      .exec-grid,
+      .advisory-grid-3,
+      .advisory-grid-4 {
         grid-template-columns: 1fr;
         gap: 0;
       }
@@ -3161,16 +3199,121 @@
             <h2 class="committee-box-title">Advisory Committee</h2>
             <div class="org-subgrid" style="grid-template-columns: 1fr;">
               <div class="org-subcard">
-                <span class="committee-role">International Advisory Committee</span>
-                Forthcoming
+                <span class="committee-role" style="text-align: center;">International Advisory Committee</span>
+                <div class="advisory-grid-3">
+                  <ul class="advisory-list">
+                    <li>Prof. A.D. Sawant, Former VC, UoR</li>
+                    <li>Prof. A.K. Tyagi, President SMC India</li>
+                    <li>Prof. Anamik Shah, President ISCB</li>
+                    <li>Prof. Anshu Dandia, University of Rajasthan</li>
+                    <li>Prof. Bimlesh Lochab, Shiv Nadar University</li>
+                    <li>Prof. D.V. Prabhu, ACT Mumbai</li>
+                    <li>Prof. Easwar Srinivasan, CURAJ Kishangarh</li>
+                    <li>Prof. Goverdhan Mehta, National Chair Professor</li>
+                    <li>Prof. H Ila, JNCASR</li>
+                    <li>Prof. Heinrich Lang, TU Chemnitz, Germany</li>
+                    <li>Prof. Jacques Jupille, CNRS Paris</li>
+                    <li>Prof. Mahesh C. Sharma, Vice-President, ISCB</li>
+                    <li>Dr. Mayank Dwivedi, DG HR, DRDO</li>
+                  </ul>
+                  <ul class="advisory-list">
+                    <li>Prof. Mita Kotecha, NIA Jaipur</li>
+                    <li>Prof. M. Tanaka, Kyushu University</li>
+                    <li>Prof. N. Sathyamurthy, IISER Mohali</li>
+                    <li>Prof. N.C. Desai, MKBU, Bhavnagar</li>
+                    <li>Prof. Nighat Fahmi, University of Rajasthan</li>
+                    <li>Prof. Om Prakash, Cansas State University</li>
+                    <li>Prof. P.J. John, IISU Jaipur</li>
+                    <li>Prof. P.M.S. Chauhan, General Secretary ISCB Lucknow</li>
+                    <li>Prof. Purnendu Ghosh, BISR Jaipur</li>
+                    <li>Prof. R.D. Kaushik, Gurukul Kangri</li>
+                    <li>Prof. Raakhi Gupta, IISU Jaipur</li>
+                    <li>Prof. Ranjana Agrawal, CSIR Delhi</li>
+                    <li>Prof. R.V. Singh, University of Rajasthan</li>
+                  </ul>
+                  <ul class="advisory-list">
+                    <li>Prof. Ravindra Pandey, Rosewell Park Cancer Institute, Buffalo, NY</li>
+                    <li>Prof. R.K. Bansal, IISU Jaipur</li>
+                    <li>Prof. S. Chandrasekaran, IISc Bangalore</li>
+                    <li>Prof. Sanjay Mathur, University of Cologne, Germany</li>
+                    <li>Prof. Sourav Pal, Ashoka University</li>
+                    <li>Dr. Sandeep Nigam, BARC Mumbai</li>
+                    <li>Dr. Swapnali Hazarika, CSIR NEIST</li>
+                    <li>Dr. Thomas J. Colacot, Hindustan Platinum</li>
+                    <li>Prof. Tanmoy Chakraborty, NMIMS University</li>
+                    <li>Prof. Tharamani C.N., IIT Ropar</li>
+                    <li>Prof. Toru Murayama, Hokkaido University, Japan</li>
+                    <li>Prof. Ulrich Ulmer, TH Nürnberg, Germany</li>
+                    <li>Prof. V. Chandrasekhar, President CRSI</li>
+                  </ul>
+                </div>
               </div>
               <div class="org-subcard">
-                <span class="committee-role">National Advisory Committee</span>
-                Forthcoming
+                <span class="committee-role" style="text-align: center;">Local Advisory Committee</span>
+                <div class="advisory-grid-4">
+                  <ul class="advisory-list">
+                    <li>Prof. Anurag Sharma</li>
+                    <li>Prof. A.K. Kakodia</li>
+                    <li>Dr. Asha Saxena</li>
+                    <li>Dr. Ashutosh Sharma</li>
+                    <li>Dr. Anil Agrawal</li>
+                    <li>Prof. Babita Malik</li>
+                    <li>Prof. D.K. Sharma</li>
+                    <li>Prof. Deepak Bhatnagar</li>
+                    <li>Prof. Farida Hasani</li>
+                    <li>Prof. Jyoti Joshi</li>
+                    <li>Prof. K.V.R. Rao</li>
+                    <li>Prof. Kamini Sharma</li>
+                  </ul>
+                  <ul class="advisory-list">
+                    <li>Dr. Kamlendra Awasthi</li>
+                    <li>Prof. Krishnamohan</li>
+                    <li>Prof. Lalita Ledwani</li>
+                    <li>Dr. Lokesh Agrawal</li>
+                    <li>Prof. Meenu Mangal</li>
+                    <li>Prof. Mudit Gupta</li>
+                    <li>Prof. Manisha Patni</li>
+                    <li>Prof. M.P. Dobhal</li>
+                    <li>Dr. Manisha Gupta</li>
+                    <li>Dr. Meenu Mangal</li>
+                    <li>Prof. M. Sihag</li>
+                    <li>Prof. Nitu Bhatnagar</li>
+                  </ul>
+                  <ul class="advisory-list">
+                    <li>Prof. Nupur Mathur</li>
+                    <li>Dr. Neha Arora</li>
+                    <li>Prof. P.C. Mali</li>
+                    <li>Prof. Prerna Puri</li>
+                    <li>Prof. R. Lokhande</li>
+                    <li>Prof. Ragini Gupta</li>
+                    <li>Prof. Ramveer Singh</li>
+                    <li>Dr. Rajkumar Sharma</li>
+                    <li>Prof. Rekha Vijayvargiya</li>
+                    <li>Prof. Renu Joshi</li>
+                    <li>Prof. Reshma Boolchandani</li>
+                    <li>Dr. Sarita Kumari</li>
+                  </ul>
+                  <ul class="advisory-list">
+                    <li>Prof. S. S. Chauhan</li>
+                    <li>Prof. S. K. Gupta</li>
+                    <li>Prof. Sama Jain</li>
+                    <li>Prof. Seema Agarwal</li>
+                    <li>Prof. Sarina Kalia</li>
+                    <li>Prof. Shubha Dubey</li>
+                    <li>Prof. Sumita Kachhwaha</li>
+                    <li>Dr. Shalini Jain</li>
+                    <li>Prof. Swati Jain</li>
+                    <li>Dr. Shalini Chaudhary</li>
+                    <li>Dr. Yogesh Joshi</li>
+                    <li>Prof. Vidya Patni</li>
+                  </ul>
+                </div>
               </div>
               <div class="org-subcard">
                 <span class="committee-role">Downloads &amp; Circulars</span>
-                Brochure &amp; Abstract Template Coming Soon
+                <a href="fcasi-announcement-flyer.jpg" target="_blank" rel="noopener noreferrer">View Flyer</a> &middot;
+                <a href="fcasi-announcement-flyer.jpg" download="FCASI-CUBE-AI-2027-Announcement-Flyer.jpg">Download Flyer &darr;</a> &middot;
+                <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/export?format=docx" download="FCASI-CUBE-AI-2027-Abstract-Template.docx" rel="noopener noreferrer">Abstract Template (.docx) &darr;</a>
               </div>
             </div>
           </div>
