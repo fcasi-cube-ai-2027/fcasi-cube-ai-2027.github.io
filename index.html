@@ -1744,10 +1744,15 @@
       }
 
       .exec-grid,
-      .advisory-grid-3,
-      .advisory-grid-4 {
+      .advisory-grid-3 {
         grid-template-columns: 1fr;
         gap: 0;
+      }
+
+      .advisory-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px 14px;
+        font-size: 0.78rem;
       }
 
       .committee-box {
@@ -2589,6 +2594,7 @@
           <a href="#speakers">Speakers</a>
           <a href="#guidelines">Registration &amp; Abstracts</a>
           <a href="#dates">Important Dates</a>
+          <a href="#technical-schedule">Technical Schedule</a>
           <a href="#committee">Organizing Committees</a>
           <a href="#advisory-committee">Advisory Committee</a>
           <a href="#venue">Venue</a>
@@ -2626,6 +2632,7 @@
             <a class="btn btn-ghost" href="#themes">Scientific Tracks</a>
             <a class="btn btn-ghost" href="fcasi-announcement-flyer.jpg" target="_blank" rel="noopener noreferrer">View Flyer</a>
             <a class="btn btn-ghost" href="fcasi-announcement-flyer.jpg" download="FCASI-CUBE-AI-2027-Announcement-Flyer.jpg">Download Flyer &darr;</a>
+            <a class="btn btn-ghost" href="#technical-schedule">Technical Schedule</a>
           </div>
         </div>
 
@@ -3101,6 +3108,7 @@
                 <td class="status-text">
                   <a href="fcasi-announcement-flyer.jpg" target="_blank" rel="noopener noreferrer">View Flyer</a> &middot;
                   <a href="fcasi-announcement-flyer.jpg" download="FCASI-CUBE-AI-2027-Announcement-Flyer.jpg">Download Flyer &darr;</a> &middot;
+                  <a href="#technical-schedule">Technical Schedule</a> &middot;
                   <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/export?format=docx" download="FCASI-CUBE-AI-2027-Abstract-Template.docx" rel="noopener noreferrer">Abstract Template &darr;</a>
                 </td>
               </tr>
@@ -3118,6 +3126,32 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Schedule -->
+    <section class="section section-alt" id="technical-schedule">
+      <div class="wrap">
+        <span class="eyebrow">Programme</span>
+        <h2 class="section-title">Technical Schedule</h2>
+        <div class="grid-equal">
+          <div class="panel-card">
+            <h3>Day 1 - 2 January 2027</h3>
+            <ul class="plain-list">
+              <li><strong>Morning:</strong> Registration, Inaugural Session, and Plenary Lectures</li>
+              <li><strong>Afternoon:</strong> Invited Talks, Oral Presentations, and Poster Session I</li>
+              <li><strong>Status:</strong> Detailed session timings and hall allocations will be updated shortly.</li>
+            </ul>
+          </div>
+          <div class="panel-card">
+            <h3>Day 2 - 3 January 2027</h3>
+            <ul class="plain-list">
+              <li><strong>Morning:</strong> Keynote &amp; Plenary Lectures and Technical Sessions</li>
+              <li><strong>Afternoon:</strong> Young Scientist Presentations, Poster Session II, and Valedictory</li>
+              <li><strong>Status:</strong> Full technical programme booklet forthcoming.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -3786,11 +3820,19 @@
           img: 'speakers/speaker_4_chandrasekhar.png'
         },
         {
+          title: 'Prof. Ravindra Pandey',
+          quote: 'Distinguished Professor, Roswell Park Comprehensive Cancer Center, Buffalo, US; Founder and CSO, Photolitec, LLC.',
+          name: 'Plenary Speaker',
+          role: 'Roswell Park Comprehensive Cancer Center, US · FCASI-CUBE AI 2027',
+          label: 'SPEAKER 05',
+          img: 'speakers/speaker_ravindra_pandey.png'
+        },
+        {
           title: 'Prof. Toru Murayama',
           quote: 'Professor, Institute for Catalysis, Hokkaido University, Japan.',
           name: 'Plenary Speaker',
           role: 'Hokkaido University, Japan · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 05',
+          label: 'SPEAKER 06',
           img: 'speakers/speaker_5_sourav_pal.png'
         },
         {
@@ -3798,7 +3840,7 @@
           quote: 'Professor and former Head, Department of Chemistry; former Head, Career Development & Placement Cell, Indian Institute of Technology, Ropar.',
           name: 'Plenary Speaker',
           role: 'IIT Ropar · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 06',
+          label: 'SPEAKER 07',
           img: 'speakers/speaker_6_tharamani.png'
         },
         {
@@ -3806,7 +3848,7 @@
           quote: 'Former Pro Vice-Chancellor & Professor and Head, Department of Dravyaguna, National Institute of Ayurveda, Jaipur.',
           name: 'Plenary Speaker',
           role: 'National Institute of Ayurveda, Jaipur · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 07',
+          label: 'SPEAKER 08',
           img: 'speakers/speaker_7_mita_kotecha.png'
         },
         {
@@ -3814,7 +3856,7 @@
           quote: 'Senior Professor, Department of Chemistry, BITS Pilani, Pilani Campus.',
           name: 'Invited Speaker',
           role: 'BITS Pilani, Pilani Campus · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 08',
+          label: 'SPEAKER 09',
           img: 'speakers/speaker_8_anil_kumar.png'
         },
         {
@@ -3822,7 +3864,7 @@
           quote: 'Professor, Department of Chemistry, Indian Institute of Technology Delhi.',
           name: 'Invited Speaker',
           role: 'IIT Delhi · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 09',
+          label: 'SPEAKER 10',
           img: 'speakers/speaker_9_ravi_singh.png'
         },
         {
@@ -3830,7 +3872,7 @@
           quote: 'Professor of Chemistry, Ashoka University, Sonipat.',
           name: 'Invited Speaker',
           role: 'Ashoka University, Sonipat · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 10',
+          label: 'SPEAKER 11',
           img: 'speakers/speaker_10_vidya_avasare.png'
         },
         {
@@ -3838,7 +3880,7 @@
           quote: 'Professor of Chemistry & Registrar, SVKM\'s NMIMS deemed to be University, Mumbai.',
           name: 'Invited Speaker',
           role: 'SVKM\'s NMIMS University, Mumbai · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 11',
+          label: 'SPEAKER 12',
           img: 'speakers/speaker_11_tanmoy_chakraborty.png'
         },
         {
@@ -3846,7 +3888,7 @@
           quote: 'Professor & Dean, Department of Chemistry, School of Applied Sciences, KIIT Deemed to be University, Bhubaneswar.',
           name: 'Invited Speaker',
           role: 'KIIT Deemed to be University, Bhubaneswar · FCASI-CUBE AI 2027',
-          label: 'SPEAKER 12',
+          label: 'SPEAKER 13',
           img: 'speakers/speaker_12_rojalin_sahu.png'
         }
       ];
@@ -3918,7 +3960,7 @@
           if (ccTimer) clearInterval(ccTimer);
           ccTimer = setInterval(function () {
             renderCarousel(ccIndex + 1, true);
-          }, 10000);
+          }, 2000);
         }
 
         speakers.forEach(function (s, idx) {
