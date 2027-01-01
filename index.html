@@ -2233,6 +2233,34 @@
       text-decoration: none;
     }
 
+    .btn-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #0b2247;
+      border: 1px solid #cbd5e1;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-pill-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .schedule-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 4px;
+    }
+
     /* Dark Venue Banner + White QR Box */
     .venue-banner {
       background: linear-gradient(135deg, #061b41 0%, #0a2e63 100%);
@@ -2594,7 +2622,7 @@
           <a href="#speakers">Speakers</a>
           <a href="#guidelines">Registration &amp; Abstracts</a>
           <a href="#dates">Important Dates</a>
-          <a href="#technical-schedule">Technical Program</a>
+          <a href="#technical-schedule">Technical Schedule</a>
           <a href="#committee">Organizing Committees</a>
           <a href="#advisory-committee">Advisory Committee</a>
           <a href="#venue">Venue</a>
@@ -2625,7 +2653,8 @@
           </p>
           <div class="hero-meta-line">
             <span>&#128197; 2-3 January 2027</span>
-            <span>&#128205; Vigyan Bhawan, University of Rajasthan, Jaipur</span>
+            <span>&#128205; <strong>Day 1 Venue:</strong> Poddar Institute of Management Auditorium, University of Rajasthan Jaipur</span>
+            <span>&#128205; <strong>Day 2 Venue:</strong> Vigyan Bhawan, University of Rajasthan, Jaipur</span>
           </div>
           <div class="hero-actions">
             <a class="btn btn-gold" href="https://forms.gle/2HiNt3iZqpbJ8Uuy5" target="_blank" rel="noopener noreferrer">Register and submit abstract &rarr;</a>
@@ -2633,7 +2662,11 @@
             <a class="btn btn-ghost" href="cube-ai-2027-brochure.pdf" target="_blank" rel="noopener noreferrer">View Brochure</a>
             <a class="btn btn-ghost" href="cube-ai-2027-brochure.pdf" download="CUBE-AI-2027-Brochure.pdf">Download Brochure &darr;</a>
             <a class="btn btn-ghost" href="invitation-card.pdf" target="_blank" rel="noopener noreferrer">Invitation Card</a>
-            <a class="btn btn-ghost" href="#technical-schedule">Technical Program</a>
+            <a class="btn btn-ghost" href="#technical-schedule">Technical Schedule</a>
+            <a class="btn btn-ghost" href="online-oral.pdf" target="_blank" rel="noopener noreferrer">Oral Online</a>
+            <a class="btn btn-ghost" href="research-scholar-oral.pdf" target="_blank" rel="noopener noreferrer">Oral Research Scholar</a>
+            <a class="btn btn-ghost" href="faculty-oral.pdf" target="_blank" rel="noopener noreferrer">Oral Faculty</a>
+            <a class="btn btn-ghost" href="poster.pdf" target="_blank" rel="noopener noreferrer">Poster Presenters</a>
           </div>
         </div>
 
@@ -3135,7 +3168,7 @@
                   <a href="cube-ai-2027-brochure.pdf" target="_blank" rel="noopener noreferrer">View Brochure</a> &middot;
                   <a href="cube-ai-2027-brochure.pdf" download="CUBE-AI-2027-Brochure.pdf">Download Brochure &darr;</a> &middot;
                   <a href="invitation-card.pdf" target="_blank" rel="noopener noreferrer">Invitation Card</a> &middot;
-                  <a href="#technical-schedule">Technical Program</a> &middot;
+                  <a href="#technical-schedule">Technical Schedule</a> &middot;
                   <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/export?format=docx" download="FCASI-CUBE-AI-2027-Abstract-Template.docx" rel="noopener noreferrer">Abstract Template &darr;</a>
                 </td>
               </tr>
@@ -3161,17 +3194,21 @@
       </div>
     </section>
 
-    <!-- Technical Program -->
+    <!-- Technical Schedule -->
     <section class="section section-alt" id="technical-schedule">
       <div class="wrap">
-        <h2 class="section-title">Technical Program</h2>
+        <h2 class="section-title">Technical Schedule</h2>
         <div class="panel-card">
           <p style="margin: 0 0 10px; font-size: 1rem; color: var(--ink);">
             <strong>Venue for Inauguration</strong> - Poddar Institute of Management Auditorium, University of Rajasthan Jaipur
           </p>
           <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
-            The detailed technical programme will be released soon. Stay tuned for updates.
+            View or download the official <strong>CUBE AI 2027 Technical Schedule</strong> (2–3 January 2027) below.
           </p>
+          <div class="schedule-actions">
+            <a class="btn-pill-dark" href="cube-ai-2027-technical-schedule.pdf" target="_blank" rel="noopener noreferrer">View Technical Schedule</a>
+            <a class="btn-pill-outline" href="cube-ai-2027-technical-schedule.pdf" download="CUBE-AI-2027-Technical-Schedule.pdf">Download Technical Schedule &darr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -3368,6 +3405,11 @@
                 <a href="cube-ai-2027-brochure.pdf" target="_blank" rel="noopener noreferrer">View Brochure</a> &middot;
                 <a href="cube-ai-2027-brochure.pdf" download="CUBE-AI-2027-Brochure.pdf">Download Brochure &darr;</a> &middot;
                 <a href="invitation-card.pdf" target="_blank" rel="noopener noreferrer">Invitation Card</a> &middot;
+                <a href="cube-ai-2027-technical-schedule.pdf" target="_blank" rel="noopener noreferrer">Technical Schedule</a> &middot;
+                <a href="online-oral.pdf" target="_blank" rel="noopener noreferrer">Oral Online</a> &middot;
+                <a href="research-scholar-oral.pdf" target="_blank" rel="noopener noreferrer">Oral Research Scholar</a> &middot;
+                <a href="faculty-oral.pdf" target="_blank" rel="noopener noreferrer">Oral Faculty</a> &middot;
+                <a href="poster.pdf" target="_blank" rel="noopener noreferrer">Poster Presenters</a> &middot;
                 <a href="https://docs.google.com/document/d/1IoH0YyV7OR33zn_SR6G5aHj3pSrnaVG3M4BcKKRO_ks/export?format=docx" download="FCASI-CUBE-AI-2027-Abstract-Template.docx" rel="noopener noreferrer">Abstract Template (.docx) &darr;</a>
               </div>
             </div>
